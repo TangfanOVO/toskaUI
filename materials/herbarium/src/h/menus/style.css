@@ -1,0 +1,95 @@
+/* Menus, alternate drawer and delivery. All positioned surfaces stay in
+   the same tree as the example, including when embedded in a shadow root. */
+.h-menu,.h-mwindow,.h-moutbox,.h-mpath{position:relative;max-width:100%;margin:auto}
+.h-menu,.h-mwindow,.h-moutbox{width:fit-content}
+.h-mtrigger{max-width:100%;min-height:74px;gap:12px;justify-content:start;text-align:left;position:relative}
+.h-mtrigger canvas{flex-shrink:0}
+.h-mtrigger>span{min-width:0;display:grid;gap:6px}
+.h-mtrigger strong,.h-mexcerpt strong{font:600 19px/1.45 var(--serif);letter-spacing:.06em;overflow-wrap:anywhere}
+.h-mtrigger small{font-size:12px;color:var(--dim);letter-spacing:.03em}
+.h-mtrigger .ic,.h-mdots{flex:none!important;color:var(--dim)}
+.h-mtrigger:hover :is(strong,.ic,.h-mdots),.h-mtrigger[aria-expanded=true]{color:var(--accent)}
+.h-mtrigger:active strong{translate:0 1px}
+.h-menu77 .h-mtrigger{-webkit-touch-callout:none;user-select:none;touch-action:pan-y}
+.h-mdots{font-size:12px;letter-spacing:.13em;padding:6px 2px}
+.h-mbar{width:min(228px,100%);font-size:15px}
+.h-mbar [role=menubar],.h-mpaths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.h-mbar button,.h-mpaths button{min-height:37px;letter-spacing:.07em}
+.h-mbar>.h-mesh{margin-bottom:-10px}
+.h-mbar [role=menuitem]{transition:transform calc(.4s * var(--duration)) var(--ease),color calc(.28s * var(--duration))}
+.h-mbar button[aria-expanded=true]{color:var(--accent);font-weight:600;transform:translateY(1.5px)}
+.h-mbar [role=menuitem]:active{transform:translateY(3px) scale(.95)}
+.h-mpaths button{position:relative;border-radius:5px;overflow:hidden}
+.h-mpaths [aria-expanded=true]{color:var(--accent);font-weight:600}
+.h-mpaths span{position:relative;z-index:1}
+.h-mwash{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;fill:var(--chosen)}
+.h-mbar p{display:flex;align-items:center;gap:5px;justify-content:center;text-align:center;margin:9px 0 0;color:var(--dim);font-size:14px;transition:letter-spacing calc(.34s * var(--duration)) var(--ease)}
+.h-mbar .h-mserif{font-family:var(--serif);font-size:16px}
+.h-mwide{letter-spacing:.3em}
+.h-mbar .ic{width:15px}
+.h-mpopup,.h-mstack{border:0;margin:0;color:var(--ink);padding:0;overflow:visible;position:fixed;inset:auto;z-index:8;background:transparent;zoom:calc(1 / var(--magnify,1))}
+.h-mpopup{width:max-content;min-width:154px;max-width:94vw}
+.h-mboard{padding:8px;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 38px #050a131a,0 2px 4px #050a130a;border-radius:10px;position:relative;max-height:74dvh;overflow:auto;overscroll-behavior:contain}
+.h-mvine{position:absolute;left:7px;top:7px;z-index:1}
+.h-mboard button{justify-content:flex-start;min-height:39px;gap:10px;width:100%;display:flex;border-radius:5px;padding:0 13px;color:var(--dim);font-size:14px;transform:translateY(calc(-3px * var(--breeze)))}
+.h-menu78 .h-mboard button{padding-left:54px;padding-right:15px}
+.h-menu77 .h-mboard button{padding-left:4px;gap:7px;transform:translateX(calc(-22px * var(--breeze)))}
+.h-mboard button[data-lit=true]{background:var(--raised);color:var(--ink)}
+.h-mboard button:focus-visible{outline-offset:-2px}
+.h-mboard .ic{width:15px}
+@supports not selector(:popover-open){.h-mpopup{position:absolute;zoom:1}.h-mstack:empty{display:none}}
+.h-mpath{width:249px}
+.h-mview{display:flex;align-items:center;gap:7px;margin-top:10px}
+.h-mhorizon{display:grid;grid-template-columns:minmax(0,1fr);flex:0 1 85px;min-width:0;overflow:hidden}
+.h-mhorizon canvas{grid-area:1/1}
+.h-mphoto-enter-active,.h-mphoto-leave-active{transition:opacity calc(.34s * var(--duration)),transform calc(.55s * var(--duration)) var(--ease)}
+.h-mphoto-enter-from{opacity:0;transform:rotate(-14deg) scale(.83)}
+.h-mphoto-leave-to{opacity:0;transform:rotate(17deg) scale(.81)}
+.h-mstops{min-width:132px;column-gap:9px;flex:1;display:grid;grid-template-columns:1fr 1fr}
+.h-mstops button{min-height:36px;color:var(--dim);font:17px var(--serif);letter-spacing:.05em;justify-content:flex-start}
+.h-mstops button[aria-current]{color:var(--ink);font-weight:600}
+.h-mquote{grid-column:1/3;display:grid;font:13px/1.7 var(--serif);color:var(--dim);min-height:25px}
+.h-mquote span{grid-area:1/1}
+.h-mwipe-enter-active,.h-mwipe-leave-active{transition:clip-path calc(.19s * var(--duration)) var(--ease),opacity calc(.19s * var(--duration));clip-path:inset(0)}
+.h-mwipe-leave-active{transition-duration:calc(.12s * var(--duration))}
+.h-mwipe-enter-from{opacity:.08;clip-path:inset(0 100% 0 0)}.h-mwipe-leave-to{opacity:0;clip-path:inset(0 0 0 100%)}
+.h-mmodal{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;background:transparent;color:var(--ink);padding:8px;overflow:clip;overscroll-behavior:contain;place-items:center;zoom:calc(1 / var(--magnify,1))}
+.h-mmodal[open]{display:grid}
+.h-mmodal::backdrop{background:transparent}
+.h-mmodal:before{content:'';position:absolute;inset:0;background:#040b13a6;opacity:var(--wash);pointer-events:none}
+.h-mleaflet{width:min(362px,100%);position:relative;border-radius:16px;background:var(--paper);box-shadow:0 15px 60px #080c152b;max-height:95dvh;overflow:auto;overscroll-behavior:contain}
+.h-mclose{position:absolute;right:9px;top:9px;width:40px;height:40px;color:var(--dim);z-index:2}
+.h-mrename{display:flex;flex-direction:column;align-items:center;padding:8px 30px 23px}
+.h-mrename label{font:600 21px/1.5 var(--serif);letter-spacing:.1em}
+.h-ui .h-mrename input{width:100%;font-size:16px;margin:17px 0 20px;padding:10px;border:1px solid var(--rim);border-radius:5px}
+.h-mrename>div{display:flex;gap:12px;align-self:flex-end}
+.h-mrename button{padding:7px 16px;min-height:40px;color:var(--dim)}
+.h-mrename button[type=submit]{background:var(--ink);color:var(--bg);border-radius:6px}
+.h-mplain{display:contents}
+.h-mdrawer{place-items:end center;padding:0}
+.h-mdrawer .h-mleaflet{width:min(430px,100%);height:min(385px,90dvh);border-radius:20px 20px 0 0;padding:0 28px max(12px,env(safe-area-inset-bottom))}
+.h-mlift,.h-mgrip{touch-action:none;-webkit-touch-callout:none;cursor:grab}
+.h-mgrip{position:relative;display:flex;justify-content:flex-start;width:100%;height:87px;font:600 21px var(--serif);letter-spacing:.06em;gap:20px;padding-top:10px}
+.h-mgrip canvas{margin-right:24px;width:95px!important}
+.h-mgrip .ic{position:absolute;top:5px;left:calc(50% - 9px);height:15px}
+.h-ui .h-mgrip:focus-visible{outline:none}
+.h-mgrip:focus-visible span{outline:1.5px solid var(--accent);outline-offset:6px;border-radius:2px}
+.h-mexcerpt{padding:5px 0}
+.h-mexcerpt strong{font:600 15px var(--sans)}
+.h-mexcerpt p{font:17px/1.65 var(--serif);color:var(--dim);margin-top:4px}
+.h-mdays{margin-top:12px;display:grid}
+.h-mdays button{justify-content:flex-start;gap:12px;min-height:48px;padding:0 10px;color:var(--dim)}
+.h-mdays button[aria-pressed=true]{background:var(--raised);color:var(--ink);border-radius:6px}
+.h-mstack{right:max(12px,env(safe-area-inset-right));bottom:max(13px,env(safe-area-inset-bottom));width:min(306px,calc(100vw - 24px));max-height:90dvh;pointer-events:none}
+.h-mtoast{margin-top:10px;width:100%;pointer-events:auto;position:relative}
+.h-mtoast>div{display:flex;align-items:center;gap:7px;min-height:71px;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 16px #050a1314;position:relative;touch-action:pan-y;user-select:none;overflow:hidden;transition:transform calc(.34s * var(--duration)) var(--ease),opacity calc(.2s * var(--duration));padding:0 8px}
+.h-mtoast .h-mswipe{transition:none}
+.h-mtoast canvas{width:66px!important}
+.h-mtoast span{font:16px var(--serif);letter-spacing:.05em;flex:1}
+.h-mtoast button{width:34px;min-height:38px;color:var(--dim)}
+.h-mtoast i{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);opacity:.45;transform-origin:left center}
+.h-mflying-enter-active,.h-mflying-leave-active,.h-mflying-move{transition:opacity calc(.34s * var(--duration)),transform calc(.46s * var(--duration)) var(--ease)}
+.h-mflying-leave-active{position:absolute;pointer-events:none}
+.h-mflying-enter-from{opacity:0;transform:translate(-14px,26px) rotate(-4deg)}.h-mflying-leave-to{opacity:0;transform:translate(67px,-5px) rotate(4deg)}
+@media (max-height:420px){.h-mdrawer .h-mleaflet{height:96dvh}.h-mgrip{height:62px}.h-mgrip canvas{width:68px!important}.h-mdays{grid-template-columns:repeat(3,1fr)}.h-mdays button{justify-content:center;gap:4px}}
+

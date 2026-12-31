@@ -1,0 +1,196 @@
+.cc{width:min(258px,100%);min-width:0;position:relative;font:14px/1.5 var(--sans);color:var(--ink);text-align:left}
+.cc button{font:inherit;min-height:32px;color:var(--accent);text-align:inherit;gap:5px;line-height:1.5}
+.cc button:active:not(.cc-side,.cc-shoot,.cc-create,.cc-flow,.cc-quote){scale:.963}
+.cc button:enabled:hover{color:var(--accent)}
+.cc small,.cc-ticks{font:13px/1.55 var(--sans);font-variant-numeric:tabular-nums;color:var(--dim)}
+.cc small{display:block}
+.cc strong{font:500 17px/1.6 var(--serif);color:var(--ink)}
+.cc :is(input,textarea){width:100%;display:block;min-width:0;color:var(--ink);font:15px/1.6 var(--sans);background:transparent;resize:none;appearance:none;border:0;border-bottom:1px solid var(--rim);border-radius:0;outline:0;padding:7px 1px;transition:border-color calc(.22s * var(--duration));caret-color:var(--accent)}
+.cc :is(input,textarea)::placeholder{color:var(--dim);opacity:.92}
+.cc :is(input,textarea):focus{border-color:var(--accent)}
+.cc [tabindex]:focus-visible,.cc input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cc .cc-art{display:block;max-width:100%;height:auto;flex:none;pointer-events:none}
+.cc .cc-row,.cc .cc-stack,.cc .cc-ticks,.cc .cc-side,.cc .cc-quote,.cc .cc-write{display:flex;align-items:center;justify-content:space-between;width:100%;gap:9px}
+.cc .cc-row{min-height:31px;font-size:13px}
+.cc .cc-row>button,.cc .cc-ticks>button{flex:none;min-width:31px}
+.cc .cc-row>button:enabled:hover,.cc .cc-ticks>button:enabled:hover,.cc:not(.cc-4) .cc-side:hover small,.cc .cc-side:hover .cc-action,.cc .cc-quote:hover small{color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.cc .cc-row>small:only-child{margin-left:auto}
+.cc .cc-write{cursor:text;gap:0;align-items:flex-end}
+.cc-0 input{padding:6px 72px 7px 1px}
+.cc-0 .cc-art{margin-left:-77px}
+.cc .cc-side,.cc .cc-quote{justify-content:center}
+.cc .cc-side>span,.cc .cc-quote>span{display:grid;justify-items:start;gap:4px;min-width:0}
+.cc .cc-quote{justify-content:flex-start;padding-left:5px}
+.cc-1>.cc-quote[aria-pressed=true] strong{color:var(--accent)}
+.cc .cc-shoot,.cc .cc-flow{display:block;position:relative;width:100%}
+.cc-3 .cc-shoot .cc-row{font-size:14px}
+.cc-4 .cc-side{justify-content:flex-start}
+.cc .cc-ticks [aria-current],.cc-6 button[aria-pressed=true],.cc .cc-scroll [aria-pressed=true]{font-weight:600;color:var(--accent)}
+.cc .cc-ticks [aria-current]{text-decoration:underline;text-underline-offset:5px}
+.cc-6 .cc-flow span{position:absolute;bottom:-12px;right:0;left:0;text-align:center;margin:auto;width:max-content;padding:0 6px}
+.cc-6 .cc-flow canvas{margin:auto}.cc-6 .cc-flow{margin-bottom:10px}
+.cc-6 .cc-tasks{margin-bottom:-53px}
+.cc-6 .cc-tasks button{position:relative;z-index:2;min-height:85px;padding-bottom:53px;width:31.1%;white-space:nowrap}
+.cc-6 .cc-tasks button:active{scale:1}
+.cc-6 .cc-tasks button:focus-visible,.cc-6 .cc-flow:focus-visible{outline-width:1px;outline-offset:1px}
+.cc-6 .cc-flow:focus-visible{outline:none}
+.cc-6 .cc-flow:focus-visible span{outline:1px solid var(--accent);outline-offset:3px}
+.cc-6 .cc-tasks button:hover{text-decoration:none}
+@container(width < 266px){.cc-6 .cc-tasks button{font-size:12px}}
+.cc .cc-scroll{height:96px;overflow:auto;overscroll-behavior:contain;scroll-snap-type:y proximity;scrollbar-width:thin;scrollbar-color:var(--rim) transparent;flex:1}
+.cc .cc-scroll button{height:32px;width:100%;display:flex;align-items:center;justify-content:flex-start;gap:9px;scroll-snap-align:start;color:var(--ink)}
+.cc-7 .cc-scroll button{font:16px/1.5 var(--serif)}
+.cc .cc-scroll [aria-current]{font-weight:600;color:var(--accent)}
+.cc .cc-scroll button:hover{color:var(--accent);text-decoration:none}
+.cc-10,.cc-13{text-align:center}
+.cc-10 .cc-row{padding:0 16px}
+.cc-10 .cc-row strong{font-size:16px}
+.cc-12 .cc-stack{position:relative;gap:5px;height:124px}
+.cc .cc-create{display:block;flex:none;position:static;width:28%;height:100%}
+.cc-12 .cc-create span{position:absolute;bottom:2px;left:10px;white-space:nowrap}
+.cc-12 .cc-create canvas{position:absolute;inset:0;width:100%!important;height:100%;max-width:none;z-index:1}
+.cc-12 .cc-paper{position:relative;margin-top:6px}
+.cc-12 .cc-paper :is(textarea,.cc-copy){
+  display:block;width:100%;padding:0 25px 0 0;margin:0;border:0;box-sizing:border-box;
+  font:15px/26px var(--sans);white-space:pre-wrap;overflow-wrap:break-word;
+  word-break:normal;letter-spacing:normal;tab-size:4;direction:ltr;text-align:left
+}
+@media(pointer:coarse){.cc-12 .cc-paper :is(textarea,.cc-copy){font-size:16px}}
+.cc-12 .cc-paper textarea{height:78px;scrollbar-width:none;overflow:auto}
+.cc-12 .cc-paper textarea::-webkit-scrollbar{display:none}
+.cc-12 .cc-copy{position:absolute;left:0;top:0;height:78px;overflow:hidden;visibility:hidden;pointer-events:none;user-select:none}
+.cc-12 .cc-copy i{display:inline-block;vertical-align:baseline;width:0;height:0}
+.cc .cc-sheet{flex:1;min-width:0}
+.cc .cc-sheet .cc-row button{font-size:22px;font-family:var(--serif)}
+.cc-13 .cc-flow:disabled{opacity:1}
+.cc-13 .cc-ticks button,.cc-15 .cc-ticks button{color:var(--dim)}
+.cc-14 .cc-side{justify-content:space-between}
+.cc .cc-seasons{display:block;position:relative}
+.cc .cc-seasons input[type=range]{height:100%;width:calc(100% - 38px);position:absolute;inset:0 19px;cursor:ew-resize;padding:0;margin:0;touch-action:pan-y;border:0}
+.cc .cc-seasons input::-webkit-slider-thumb{appearance:none;width:10px;height:24px;opacity:0}
+.cc .cc-seasons input::-moz-range-thumb{width:10px;height:24px;opacity:0}
+.cc .cc-seasons{margin-bottom:1px}
+.cc-15 .cc-ticks [aria-current],.cc-15 .cc-ticks [aria-current]:enabled:hover{ text-decoration:none;font-weight:500 }
+.cc-15 .cc-ticks{justify-content:space-between}
+.cc-15 .cc-row{margin-top:5px}
+.cc .cc-turn{position:relative;min-height:116px;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:grab;touch-action:pan-y;isolation:isolate}
+.cc .cc-turn:active{cursor:grabbing}
+.cc .cc-turn>div{position:absolute;inset:0;padding:22px 60px 13px 5px;color:var(--ink)}
+.cc .cc-turn canvas{position:absolute;inset:0}
+.cc .cc-turn p{margin-top:6px;font:14px/1.64 var(--serif)}
+@media(pointer:coarse){.cc :is(input,textarea){font-size:16px}}
+
+
+.cc-7 .cc-scroll:after{content:"";display:block;height:64px}
+.cc-1 .cc-quote{gap:1px}
+.cc-2 .cc-side>span{flex:1}.cc-2 .cc-side strong{font-size:16px}
+.cc-14 .cc-side{min-height:89px}
+.cc-14 .cc-call{display:grid;width:100%}
+.cc-14 .cc-call strong{grid-area:1 / 1}
+.cc-14 .cc-side small{display:flex;align-items:center}
+.cc-14 .cc-side .ic{transition:rotate calc(.47s * var(--duration)) var(--ease)}
+.cc-14 .cc-side[aria-expanded=true] .ic{rotate:180deg}
+@container(max-width:251px){.cc-14 .cc-side canvas{max-width:38%}.cc-14 .cc-call strong{font-size:15px}}
+.cc-4 .cc-side:disabled{opacity:.9}
+.cc-4 .cc-side:disabled small{color:var(--ink)}
+.cc-2 .cc-side{gap:1px}
+.cc-2 .cc-side>span{flex:0 1 150px}
+.cc .cc-action{color:var(--ink)}
+.cc-4 button[disabled]{opacity:.85}
+.cc-4 button[disabled] .cc-action{color:var(--dim)}
+.cc-15 .cc-ticks button:not([aria-current]):enabled:hover{color:var(--ink);text-decoration:underline}
+
+.cc-4 input{position:absolute;left:3%;top:2px;width:62%;padding-right:0;border:0;z-index:1}
+.cc-4 .cc-side,.cc-11 .cc-side{position:relative;display:block;touch-action:none;cursor:grab;user-select:none}
+.cc-4 .cc-side small{position:absolute;left:3%;top:72%}
+.cc-4 .cc-side .cc-action{position:absolute;right:2%;top:14%;color:var(--accent)}
+.cc-4 .cc-side:active,.cc-11 .cc-side:active,.cc-13 .cc-pond:active{cursor:grabbing}
+.cc-5 .cc-nodes{width:100%;position:relative}
+.cc-5 .cc-nodes button{display:flex;justify-content:center;align-items:flex-end;position:absolute;width:24%;height:62%;transform:translateX(-50%);color:var(--dim);transition:color .21s}
+.cc-5 .cc-nodes button:disabled{opacity:.8}
+.cc-5 .cc-nodes button[aria-current]{color:var(--accent);font-weight:600}
+.cc-5 .cc-row{margin-top:-5px}
+.cc-5 .cc-back{color:var(--dim)}
+.cc-5 .cc-nodes button small{position:absolute;white-space:nowrap;top:100%;font-size:12px;color:var(--accent);font-weight:400}
+.cc-5 .cc-shoot[aria-label^="已完成"] small{text-align:center;line-height:1.55}
+.cc-5 .cc-back{position:relative;top:2px}
+.cc-7 .cc-stack,.cc-8 .cc-stack{position:relative;display:block}
+.cc-7 .cc-scroll,.cc-8 .cc-scroll{position:absolute;left:0;top:0;width:100%;scrollbar-width:none}
+.cc-7 .cc-scroll button{padding-left:38px}
+.cc-7 .cc-seek{position:absolute;inset:0 auto 0 0;width:27px;touch-action:none;cursor:ns-resize}
+.cc-8 .cc-row{position:absolute;left:0;right:0;top:0;height:34px;padding-right:11px}
+.cc-8 .cc-row label{flex:1;display:block;cursor:text;padding-left:52px}
+.cc-8 .cc-row input{border:0;padding:3px 0}
+.cc-8 .cc-scroll{width:100%;top:40px}
+.cc-8 .cc-scroll button{font-size:14px;letter-spacing:0;line-height:32px;gap:0;padding-left:39px;white-space:nowrap}
+.cc-8 .cc-scroll small{width:46px;letter-spacing:0;font:12px/1 menlo,monospace}
+.cc-8 .cc-scroll>small{width:auto;padding:17px 4px 0 45px;font:14px/1.5 var(--sans)}
+.cc-8 .cc-scroll :is([aria-pressed=true],.cc-candidate) small{color:var(--accent);font-weight:700}
+.cc-8 .cc-scroll button:active{scale:1}
+.cc-8 .cc-scroll mark{color:var(--accent);background:transparent;font-weight:700}
+.cc-8 .cc-scroll .cc-candidate span{font-weight:600}
+.cc-8 .cc-scroll [aria-pressed=true] span{color:var(--ink);font-weight:700}
+.cc-8 .cc-query button[aria-pressed=false]:not(.cc-candidate) span{color:var(--dim)}
+.cc-8 .cc-search-status{min-height:20px;line-height:20px;padding-left:39px;font-size:12px}
+.cc-11 .cc-side :is(strong,small){position:absolute;width:100%;left:0;text-align:center}
+.cc-11 .cc-side strong{top:0;font-size:16px}
+.cc-11 .cc-side small{bottom:4%;left:auto;right:6%;width:auto;color:var(--accent)}
+.cc-13 .cc-pond{position:relative;touch-action:pan-y;cursor:grab;padding-top:22px;height:140px}
+.cc-13 .cc-flow{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:1;width:auto;text-align:center;font-size:13px}
+.cc-13 .cc-ticks button{position:absolute;width:30.5%;height:82%;bottom:0;transform:translateX(-50%);display:flex;justify-content:center;align-items:flex-end;padding-bottom:5px;font-size:14px;user-select:none}
+.cc-13 .cc-ticks [aria-current]{color:var(--accent);text-decoration:none}
+.cc-13>strong{font-size:16px}
+.cc-15 .cc-ticks{margin-top:-5px}
+.cc-15 .cc-ticks button{width:18.6%;text-align:center}
+.cc-15 .cc-row{margin-top:1px}
+.cc .cc-turn p,.cc .cc-turn strong{display:block}
+.cc .cc-turn>div[aria-hidden=true]{pointer-events:none}
+
+
+.cc-0 .cc-write,.cc-9 .cc-write{position:relative;display:block}
+.cc-0 .cc-art{margin:0}
+.cc-0 input{position:absolute;left:2px;bottom:9px;width:74%;padding:3px 0;border:0}
+.cc-1 .cc-quote{position:relative}
+.cc-1 .cc-quote>span{position:absolute;top:3px;left:64px;gap:10px}
+.cc-1 .cc-quote small{padding-left:27px}
+/* The timestamp sits on the lower margin of the label. Its clear button
+   stays above the label hit box, including on iOS WebKit. */
+/* The same margin separates the fallen flower from the time or save action. */
+.cc-15 .cc-seasons input[type=range]:focus-visible{outline-offset:-2px}
+
+
+.cc-4 .cc-side:active,.cc-11 .cc-side:active,.cc-5 .cc-nodes button:active,.cc-13 .cc-pond button:active{scale:1}
+.cc-1 .cc-answer{display:grid;margin-left:54px}
+.cc-1 .cc-answer>div{overflow:hidden}
+.cc-1 .cc-answer input{border:0;padding:4px 0 5px 10px}
+.cc-1 .cc-answer input:focus{box-shadow:inset 1px 0 var(--accent)}
+@container(max-width:218px){.cc-1 .cc-quote strong{font-size:15px}.cc-1 .cc-quote>span{top:1px;left:27%;gap:8px}}
+.cc-5 .cc-nodes button small{user-select:none}
+.cc-7 .cc-scroll,.cc-8 .cc-scroll{scroll-snap-type:y proximity}
+.cc-7 .cc-scroll button{line-height:1.4}
+.cc-13 .cc-ticks button{touch-action:pan-y}
+.cc-16 .cc-turn p span{display:block;white-space:nowrap}
+
+@supports selector(label:has(input:focus-visible)){
+ .cc-15 .cc-seasons input[type=range]:focus-visible{outline:none}
+ .cc-15 .cc-seasons:has(input:focus-visible)+.cc-ticks [aria-current]{outline:1.5px solid var(--ink);outline-offset:-2px;border-radius:4px}
+}
+/* One line of copy places the flower at (75,46), level with the stem's
+   middle leaf. Wrapping adds height above this shared baseline. */
+.cc.cc-9 .cc-write{display:grid;position:relative;box-sizing:border-box;padding:8px 0 0 66px;align-items:stretch;isolation:isolate}
+.cc-9 .cc-write .cc-art9{position:absolute;left:0;bottom:-45px;width:112px;max-width:none;z-index:-1}
+.cc-9 .cc-write:after,.cc-9 .cc-write textarea{grid-area:1/1;font:15px/22px var(--sans);letter-spacing:normal;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;padding:0;border:0;margin:0;max-height:88px;box-sizing:border-box}
+.cc-9 .cc-write:after{content:attr(data-writing) ' ';visibility:hidden;pointer-events:none;overflow:hidden}
+.cc-9 .cc-write textarea{min-height:22px;height:100%;scrollbar-width:none}
+.cc-9 .cc-write textarea:focus-visible{outline:1px dotted var(--rim);outline-offset:1px}
+.cc-9 .cc-write textarea::-webkit-scrollbar{display:none}
+.cc-9 .cc-row{position:relative;box-sizing:border-box;padding-left:90px;min-height:34px;flex-direction:row-reverse;gap:4px}
+.cc-9 .cc-row button{min-height:34px;white-space:nowrap;font-size:13px}
+.cc-9 .cc-row small{font:12px/1.35 var(--sans);letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cc-9 .cc-row button:first-child{justify-content:flex-end;min-width:30px}
+.cc.cc-9{padding-bottom:14px}
+@container(max-width:236px){.cc-9 .cc-row{padding-left:87px;gap:2px}.cc-9 .cc-row small{font-size:11px}}
+@media(pointer:coarse){.cc-9 .cc-write:after,.cc-9 .cc-write textarea{font-size:16px}}
+.book.mono .cc-4 .cc-side canvas.cc-art4{filter:grayscale(1)}
+
+

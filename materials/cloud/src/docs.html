@@ -1,7 +1,6 @@
 <title>toskaUI · 烟云</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:,">
 <style>
 /* 版式照 goop：顶栏（名字、搜索、日夜）＋ 左边目录 ＋ 中间正文 ＋ 右边“在本页”。
    颜色三套：白天（白底黑云）、灰底白云（阴天）、夜里（黑底白云）；一层比一层亮一点，分得出页面、面板、格子 */
@@ -189,6 +188,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:600px){ .knobs{grid-template-columns:minmax(0,1fr)} .brand .pill{display:none} .card a em{display:none} }
 @media (prefers-reduced-motion: reduce){ .knob-ic svg,.cseg button{transition:none} }
 </style>
+<link rel="stylesheet" href="collections.css">
 <script>
 // 先把配色放好，免得先白一下再变黑
 try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('cloudui.day'), h = document.documentElement.getAttribute('data-theme');
@@ -203,20 +203,23 @@ try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('c
 <header class="top">
   <a class="brand" href="#all" aria-label="toskaUI 首页">
     <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path fill="currentColor" d="M8 21a7 7 0 0 1-1.2-13.9A8.6 8.6 0 0 1 23 6.2 7.4 7.4 0 0 1 22.4 21z"/><circle cx="26.5" cy="4" r="2.2" fill="currentColor"/></svg>
-    <b>toskaUI</b><span class="pill" title="现在的材质">烟云</span>
+    <b>toskaUI</b>
   </a>
+  <nav class="collections" aria-label="组件库">
+    <a href="#all" id="cloudTab">烟云</a>
+    <a href="#herbarium" id="plantTab">百草集</a>
+    <i aria-hidden="true"></i>
+  </nav>
   <div class="search" role="search">
     <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     <input id="q" type="search" placeholder="搜索组件…" autocomplete="off" spellcheck="false" aria-label="搜索组件" aria-controls="qres" aria-expanded="false" aria-autocomplete="list" role="combobox">
     <kbd>⌘K</kbd>
     <ul class="results" id="qres" role="listbox" aria-label="搜索结果" hidden></ul>
   </div>
-  <nav class="links" aria-label="外部链接">
-    <a href="#all">组件</a>
-    <a href="https://goop.timmcmasters.work" target="_blank" rel="noopener">goopUI ↗</a>
-    <a href="https://reka-ui.com" target="_blank" rel="noopener">Reka UI ↗</a>
-    <a href="https://github.com/TangfanOVO" target="_blank" rel="noopener">GitHub ↗</a>
-  </nav>
+  <a class="github" href="https://github.com/TangfanOVO/toskaUI" target="_blank" rel="noopener noreferrer" aria-label="GitHub · toskaUI">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.8-.25.8-.56v-2.2c-3.23.7-3.91-1.37-3.91-1.37-.52-1.35-1.29-1.71-1.29-1.71-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.19 1.79 1.19 1.04 1.78 2.73 1.27 3.4.97.1-.76.4-1.27.74-1.56-2.58-.3-5.28-1.29-5.28-5.74 0-1.27.45-2.3 1.19-3.11-.12-.3-.52-1.48.12-3.08 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08.74.81 1.19 1.84 1.19 3.11 0 4.46-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.15v3.25c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+    <span>GitHub ↗</span>
+  </a>
   <button type="button" class="dn" id="dn" role="switch" aria-checked="false" aria-label="夜间">
     <canvas aria-hidden="true"></canvas>
     <span class="knob-ic" aria-hidden="true">
@@ -230,6 +233,7 @@ try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('c
   <details class="sidewrap" id="sidewrap" open>
     <summary>目录 <span id="sumCur"></span></summary>
     <nav class="side" id="side" aria-label="组件"></nav>
+    <nav class="side" id="plantSide" aria-label="百草集目录" hidden></nav>
   </details>
 
   <main class="main">
@@ -298,7 +302,7 @@ try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('c
               <button type="button" class="sw" id="rmSw" role="switch" aria-checked="false" aria-labelledby="rmLab"><canvas aria-hidden="true"></canvas></button>
             </div>
           </div>
-          <p class="knote">这里调的会同时用在整个站上的预览；“复制代码”会把调好的这组手感和上面选的弹层样子一起带走。“减弱动态”是看看系统开了减弱动态效果时，组件长什么样。</p>
+          <p class="knote">这里的设置会用于所有烟云预览；“复制代码”会把调好的这组手感和上面选的弹层样子一起带走。“减弱动态”是看看系统开了减弱动态效果时，组件长什么样。</p>
         </div>
       </section>
 
@@ -311,25 +315,20 @@ try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('c
         </div>
       </section>
 
-      <section class="sec" id="sec-credit">
-        <h2>参考和致谢</h2>
-        <ul class="refs">
-          <li><b>结构</b><span>组件结构、键盘操作和示例文字参考 <a href="https://reka-ui.com" target="_blank" rel="noopener">Reka UI</a> 的 <span id="refReka"></span>。</span></li>
-          <li><b>灵感</b><span>材质和这套动法的灵感来自 <a href="https://goop.timmcmasters.work" target="_blank" rel="noopener">goopUI</a>（Tim McMasters）。</span></li>
-          <li><b>做的人</b><span>幡幡（Toska）。实心云的公式、手感参数和设计规则是自己写的，更多在 <a href="https://github.com/TangfanOVO" target="_blank" rel="noopener">GitHub @TangfanOVO</a>。</span></li>
-        </ul>
-      </section>
     </article>
+    <section class="page" id="herbs" hidden></section>
   </main>
 
   <aside class="toc" aria-label="在本页"><b>在本页</b><nav id="toc"></nav></aside>
 </div>
 
 <!--ENGINE-->
+<script src="collections.js"></script>
 
 <script>
 (() => {
   const CAT = /*CATALOG*/null;
+  const HERBS = /*HERBS*/null;
   const PRE = { base: { speed: .5, bounce: .5, deform: .55, smoke: .6 }, crisp: { speed: .8, bounce: .25, deform: .3, smoke: .35 }, jelly: { speed: .45, bounce: .85, deform: .95, smoke: .5 }, smoky: { speed: .45, bounce: .45, deform: .55, smoke: 1 } };
   const KEYS = ['speed', 'bounce', 'deform', 'smoke'];
   const $ = s => document.querySelector(s);
@@ -339,7 +338,8 @@ try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('c
   const entries = [], F = { ...PRE.base }, narrow = matchMedia('(max-width: 860px)');
   let cur = null, vi = 0, code = '', codeFor = '', viewMode = 'preview';
   let night = root.getAttribute('data-theme') === 'dark', dayPal = store.get('day') === 'white' ? 'white' : 'light', card = store.get('card') === 'light' ? 'light' : '', reducedPv = false;
-  const theme = () => night ? 'dark' : dayPal;
+  const theme = () => night ? 'dark' : (inGarden ? 'light' : dayPal);
+  let inGarden=false;
 
   // ---------- 目录 ----------
   const ov = document.createElement('a'); ov.href = '#all'; ov.className = 'ov'; ov.textContent = '全部组件'; side.appendChild(ov);
@@ -364,7 +364,7 @@ try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('c
     const on = G.btn.getAttribute('aria-pressed') !== 'true';
     G.btn.setAttribute('aria-pressed', String(on)); G.left = on ? G.frames.length : 0;
     for (const f of G.frames) {
-      if (!on) { demo(f, true); continue; }
+      if (!on) { delete f.dataset.want; demo(f, true); continue; }
       if (!f.src) f.src = `c/${f.dataset.id}.html#theme-${theme()}`;
       if (f.dataset.ready) demo(f); else f.dataset.want = '1';   // 还没加载好的，加载完再播
     }
@@ -376,7 +376,7 @@ try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('c
   });
   const ovBody = $('#ovBody'), thumbs = [], ovSecs = [];
   $('#ovCount').textContent = `${entries.length} 个`;
-  $('#ovLede').textContent = `照 Reka UI 的组件表，一个一个做成实心云：同色、硬边、会流，消失时缩没。每一格都能直接点着玩；点名字进去，可以调手感、复制代码和 Prompt。`;
+  $('#ovLede').textContent = `点一点，拖一拖，看看云怎么散开又聚拢。点组件名可以调手感、复制代码和 Prompt。`;
   CAT.groups.forEach((g, gi) => {
     const items = g.items.filter(e => e.variants.length); if (!items.length) return;
     const h = document.createElement('div'); h.className = 'ovgrp'; h.id = 'g-' + gi; h.innerHTML = `<h2 style="font:inherit;margin:0">${g.zh}</h2><span>${g.en} · ${items.length}</span>`; ovBody.appendChild(h); ovSecs.push({ id: h.id, label: g.zh });
@@ -405,7 +405,7 @@ try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('c
   const post = f => { try { const w = f.contentWindow; w.postMessage({ type: 'cloud-theme', theme: theme() }, '*'); w.postMessage({ type: 'cloud-feel', feel: F }, '*'); w.postMessage({ type: 'cloud-card', card }, '*'); w.postMessage({ type: 'cloud-reduced', on: reducedPv }, '*'); } catch (e) {} };
   const postAll = () => { post(frame); thumbs.forEach(post); };
   frame.addEventListener('load', () => post(frame));
-  const applyTheme = () => { root.setAttribute('data-theme', theme()); postAll(); };
+  const applyTheme = () => { root.setAttribute('data-theme', theme()); postAll(); garden.setNight(night); };
 
   // ---------- 日夜：拨一下，新的那页像水一样从开关那儿漫过来 ----------
   const dnBtn = $('#dn'); dnBtn.setAttribute('aria-checked', String(night));
@@ -498,12 +498,49 @@ try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('c
     items.forEach(it => spy.observe(document.getElementById(it.id)));
     if (links[0]) links[0].setAttribute('aria-current', 'true');
   }
-  const DETAIL_TOC = [{ id: 'sec-preview', label: '预览' }, { id: 'sec-custom', label: '自定义' }, { id: 'sec-use', label: '怎么用' }, { id: 'sec-credit', label: '参考和致谢' }];
+  const DETAIL_TOC = [{ id: 'sec-preview', label: '预览' }, { id: 'sec-custom', label: '自定义' }, { id: 'sec-use', label: '怎么用' }];
 
   // ---------- 显示 ----------
+  const garden = createCollection(HERBS, {
+    buildToc, store, playBtn, getNight:()=>night,
+    onNight(value,origin){
+      if (!inGarden || night === value) return
+      night = value; store.set('night',night?'1':'0')
+      dn.set(night)
+      if(!origin)return applyTheme()
+      const r=origin.getBoundingClientRect()
+      Cl.sweep(applyTheme,r.left+r.width/2,r.top+r.height/2)
+    }
+  })
   let lastKind = '';
+  const activeTab = (selector, active) => {
+    if (active) $(selector).setAttribute('aria-current','page')
+    else $(selector).removeAttribute('aria-current')
+  }
   function show() {
     const slug = (location.hash || '').slice(1), e = entries.find(x => x.slug === slug);
+    const nextGarden = /^herbarium(?:\/|$)/.test(slug)
+    const switched = inGarden !== nextGarden
+    inGarden = nextGarden
+    root.dataset.collection = inGarden ? 'plants' : 'cloud'
+    activeTab('#plantTab',inGarden);activeTab('#cloudTab',!inGarden)
+    side.hidden = inGarden; $('#plantSide').hidden = !inGarden; $('#herbs').hidden = !inGarden
+    q.placeholder = inGarden ? '搜编号、花名或组件…' : '搜索组件…'
+    q.value='';find()
+    if (narrow.matches) sw.open=false
+    if (switched) {
+      window.scrollTo(0,0); sw.scrollTop=0
+      if (!inGarden) garden.leave()
+      applyTheme()
+    }
+    if (inGarden) {
+      stopOne()
+      for (const g of groups) if (g.btn.getAttribute('aria-pressed')==='true') runGroup(g)
+      $('#overview').hidden = $('#detail').hidden = true
+      cur=null;lastKind='herbarium'
+      garden.show(slug.slice('herbarium/'.length))
+      return
+    }
     [ov, ...entries.map(x => x.el)].forEach(a => a && a.removeAttribute('aria-current'));
     if (!e) {
       $('#overview').hidden = false; $('#detail').hidden = true; ov.setAttribute('aria-current', 'page');
@@ -517,7 +554,7 @@ try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('c
     e.el.setAttribute('aria-current', 'page');
     { const sw = $('#sidewrap'), y = e.el.offsetTop; if (!narrow.matches && (y < sw.scrollTop + 40 || y > sw.scrollTop + sw.clientHeight - 60)) sw.scrollTop = y - sw.clientHeight / 3; }   // 目录滚到当前这一项
     const short = e.zh.replace(/（.*$/, '');
-    $('#dGroup').textContent = `${e.group.zh} · ${e.group.en}`; $('#name').textContent = short; $('#dReka').textContent = `Reka · ${e.reka}`; $('#sumCur').textContent = short;
+    $('#dGroup').textContent = `${e.group.zh} · ${e.group.en}`; $('#name').textContent = short; $('#dReka').textContent = e.reka; $('#sumCur').textContent = short;
     $('#dNew').hidden = !e.variants.some(v => v.isNew); $('#dLede').textContent = e.desc || '';
     document.title = `${short} · toskaUI`;
     for (const k in varSegs) varSegs[k].box.hidden = k !== e.slug;
@@ -525,7 +562,7 @@ try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('c
     if (e.variants.length > 1) variantSeg(e).api.set(String(vi));
     const v = e.variants[vi];
     status.textContent = '';
-    $('#refReka').textContent = e.reka; stopOne();
+    stopOne();
     frame.style.height = v.h + 'px'; view.style.height = v.h + 'px';
     if (frame.dataset.id !== v.id) { frame.dataset.id = v.id; frame.src = `c/${v.id}.html#theme-${theme()}`; }
     if (codeFor !== v.id) { code = ''; codeFor = v.id; fetch(`c/${v.id}.html`).then(r => r.text()).then(t => { if (codeFor === v.id) { code = t; render(); } }).catch(() => {}); }
@@ -536,8 +573,8 @@ try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('c
   const q = $('#q'), qres = $('#qres'); let hits = [], act = 0;
   const norm = s => s.toLowerCase().replace(/\s+/g, '');
   function find() {
-    const t = norm(q.value); if (!t) { qres.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
-    hits = entries.filter(e => norm(e.zh + e.reka + e.slug + (e.desc || '')).includes(t)).slice(0, 9); act = 0; paint();
+    const t = norm(q.value); if (!t) { hits=[];q.removeAttribute('aria-activedescendant'); qres.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
+    hits = inGarden ? garden.search(t) : entries.filter(e => norm(e.zh + e.reka + e.slug + (e.desc || '')).includes(t)).slice(0, 9); act = 0; paint();
   }
   function paint() {
     qres.innerHTML = hits.length ? hits.map((e, i) => `<li role="option" id="qo${i}" aria-selected="${i === act}" data-slug="${e.slug}">${e.zh.replace(/（.*$/, '')}<span>${e.reka}</span></li>`).join('') : '<li class="none">没有找到</li>';
@@ -553,15 +590,25 @@ try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('c
   qres.addEventListener('pointerdown', e => { const li = e.target.closest('li[data-slug]'); if (li) { e.preventDefault(); go(li.dataset.slug); } });
   q.addEventListener('blur', () => setTimeout(() => { qres.hidden = true; q.setAttribute('aria-expanded', 'false'); }, 120));
   document.addEventListener('keydown', e => {
-    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName))) { e.preventDefault(); q.focus(); q.select(); }
+    if(e.defaultPrevented || e.composedPath().some(n=>n.matches?.('.i-command,dialog[open]')))return
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !/INPUT|TEXTAREA/.test(e.composedPath()[0].tagName) && !e.composedPath()[0].isContentEditable)) { e.preventDefault(); q.focus(); q.select(); }
   });
 
   // 手机上目录收起来
   const sw = $('#sidewrap');
   const fit = () => { sw.open = !narrow.matches; };
   narrow.addEventListener('change', fit); fit();
-  side.addEventListener('click', e => { if (e.target.closest('a') && narrow.matches) sw.open = false; });
+  sw.addEventListener('click', e => {
+    if (e.target.closest('a') && narrow.matches) {
+      sw.open=false;
+      document.getElementById('plantSide').scrollTop=0;
+    }
+  });
 
+  document.querySelector('.collections').addEventListener('click',e=>{
+    const target=e.target.closest('a')
+    if (target && target.hash===location.hash) window.scrollTo(0,0)
+  })
   window.addEventListener('hashchange', show);
   show();
 })();

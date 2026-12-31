@@ -11,7 +11,8 @@ def page(name, items, cols, cw, ch, theme='light'):
     line = {'light': '#e7e5e0', 'dark': '#2a2927', 'white': '#b2b8bf'}[theme]
     cells = []
     for it in items:
-        sc = it['sc'] * it.get('k', 1.25)
+        # Keep the third notification inside the preview while the stack opens.
+        sc = it['sc'] * (1 if name=='hero' and it['id']=='toast-stack' else it.get('k', 1.25))
         cells.append(f'<div class="c"><iframe src="../../docs/c/{it["id"]}.html#theme-{theme}" style="width:{cw/sc:.0f}px;height:{(ch-30)/sc:.0f}px;transform:scale({sc:.3f})" scrolling="no"></iframe><b>{it["zh"]}<span>{it["en"]}</span></b></div>')
     rows = (len(items) + cols - 1) // cols
     html = f'''<!doctype html><html><head><meta charset="utf-8"><style>

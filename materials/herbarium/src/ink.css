@@ -1,0 +1,67 @@
+/* Persistent marks follow the current ink. Recessive shapes keep a visible
+   outline. Opaque fills are reserved for a choice, not for a glass handle. */
+.book.mono{
+ --ink:#1c2226;--dim:#555f64;--small:#606c72;--accent:var(--ink);
+ --wave:var(--ink);--rim:#242e343d;--chosen:#20292f10
+}
+.book.mono.night{--ink:#f1f1f1;--dim:#bbbbbb;--small:#a1a1a1;--rim:#ffffff49;--chosen:#ffffff1a}
+.book.mono .tools button[data-state=on]{color:var(--ink);background:var(--chosen)}
+.book.mono .specimen :is(button,[role=slider],input):focus-visible:not([data-jt-touch]){outline-color:var(--ink)}
+.book.mono .specimen :is([aria-current],[aria-selected=true],[aria-checked=true],[aria-pressed=true],[aria-expanded=true]):not(.number){color:var(--ink)}
+.book.mono :is(.aca-bell,.aca-segments button,.segment button)[aria-checked=false],.book.mono .stage .phaseLabel{color:var(--dim)}
+.book.mono .stage [aria-checked=true] .phaseLabel,.mono .rail:has([aria-checked=true]) .status,.mono :is(.moon,.aca-4) [aria-pressed=true]{color:var(--ink);font-weight:600}
+.mono :is(.moon,.aca-4) [aria-pressed=false] canvas,.mono .tunnel[aria-checked=false] .digger{opacity:.77}
+.mono .bookline [aria-selected=true],.mono .aca-vine [aria-selected=true],.mono .cc-ticks button[aria-current],.mono .cc-tasks [aria-pressed=true]{font-weight:650;color:var(--ink)}
+.mono .cc .cc-nodes [aria-current] :is(span,strong),.mono .cc-scroll button[aria-pressed=true] small,.mono .cc-side[aria-expanded=true] strong,.mono .cc-turn~.cc-row small{color:var(--ink);font-weight:620}
+.mono .cc :is(.cc-tasks,.cc-ticks) button:not([aria-current],[aria-pressed=true]){color:var(--dim)}
+.mono .cc input:focus,.mono .cc textarea:focus,.mono .aca-line input:focus{border-color:var(--ink)}
+.book.mono .aca-rating span.empty{opacity:.59}
+.mono .pond .number:not([aria-current]) .pad{opacity:.28}
+.book.night.mono .pond .number:not([aria-current]) .pad{opacity:.52}
+@media(hover:hover){
+ .mono .pond .number:not([aria-current]):hover .pad{opacity:.43}
+ .book.night.mono .pond .number:not([aria-current]):hover .pad{opacity:.66}
+}
+.mono .pond .number[aria-current] .pad{opacity:.56}
+.book.mono .pond .poolStyle2 .number .floatingNumeral{
+ font:700 17px/1 "Times New Roman",serif;text-shadow:none;paint-order:stroke fill;
+ color:var(--ink);-webkit-text-stroke:1.6px var(--bg)
+}
+.book.mono .pond .poolStyle2 .number[aria-current] .floatingNumeral{color:var(--bg);-webkit-text-stroke:2.4px var(--ink);top:48%}
+.book.mono .slider .level,.book.mono .aca-interval>span:first-child>span{background:var(--ink);height:2px;top:-.5px}
+.mono .aca-10 [role=slider] .plant,.mono .slider .pearl .plant,.mono .aca-interval [role=slider] .plant{filter:drop-shadow(0 .7px .6px color-mix(in srgb,var(--ink) 65%,transparent))}
+.mono .aca-10 .aca-rail .aca-bot{opacity:.8}
+.mono :is(.aca-10,.aca-interval,.aca-knob,.aca-11) output,.mono .slider .reading,.mono .aca-values [role=slider]{color:var(--ink);font-weight:630;font-variant-numeric:tabular-nums}
+.mono .aca-10:focus-within output,.mono .slider:focus-within output,.mono .aca-interval .held output{text-decoration:underline;text-underline-offset:4px}
+.mono .aca-10 .aca-sound{color:var(--ink)}
+.aca-bell span,.aca-segments button span{gap:5px}
+.checkMark,.viewMark{display:grid;place-items:center;width:13px;height:13px;border:1px solid currentColor;box-sizing:border-box;flex:none;transition:background-color calc(.2s * var(--duration)),scale calc(.32s * var(--duration)) var(--ease)}
+.checkMark{border-radius:3px}
+:is(.aca-bell,.cc-tasks button) .checkMark .ic{width:11px;height:11px;stroke-width:2.5;stroke-dasharray:25;stroke-dashoffset:25;opacity:0;transition:stroke-dashoffset calc(.45s * var(--duration)) var(--ease),opacity .18s}
+:is([aria-checked=true],[aria-pressed=true]) .checkMark{background:var(--accent);border-color:var(--accent)}
+:is(.aca-bell[aria-checked=true],.cc-tasks [aria-pressed=true]) .checkMark .ic{stroke-dashoffset:0;opacity:1;color:var(--bg)}
+.viewMark{border-radius:50%}
+.viewMark:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);scale:0;transition:scale calc(.3s * var(--duration)) var(--ease)}
+[aria-checked=true] .viewMark:before{scale:1}
+.aca :active>:is(span,.phaseLabel)>:is(.checkMark,.viewMark){scale:.83}
+button:focus-visible:not([data-jt-touch]) :is(.checkMark,.viewMark){outline:1px solid var(--accent);outline-offset:3px}
+@media(max-width:1120px) and (min-width:901px){.bar .groups{gap:clamp(14px,1.85vw,22px)}.bar .tools{gap:3px}}
+@media(max-width:790px) and (min-width:616px){.bar .groups{gap:9px}.bar .groups small{display:none}.bar .tools{gap:0}}
+.stage.design1 .phaseLabel{display:flex;align-items:center;gap:6px}
+.stage.design1 button:active .viewMark,.cc-tasks button:active .checkMark{scale:.83}
+.book .stage.design1 button:focus-visible:not([data-jt-touch]){outline:none}
+.stage.design1 button:focus-visible:not([data-jt-touch]) .phaseLabel{outline:1.5px solid var(--ink);outline-offset:4px;border-radius:2px}
+.cc-6 .cc-tasks button{display:flex;align-items:center;gap:5px;justify-content:center;width:39%}
+.cc-6 .cc-tasks button:last-child{justify-content:flex-end}
+.cc-6 .cc-tasks button:first-child{justify-content:flex-start}
+.cc-14 .cc-side small{display:flex;align-items:center;gap:4px}
+.cc-14 .cc-side small .ic{width:13px;height:13px;transition:rotate calc(.42s * var(--duration)) var(--ease)}
+.cc-14 [aria-expanded=true] small .ic{rotate:180deg}
+.cc-14 .cc-side:active .ic{scale:.8}
+.book .cc :is(.cc-ticks,.cc-nodes) button>span{position:relative;display:inline-block;transition:scale calc(.23s * var(--duration)) var(--ease)}
+.book .cc :is(.cc-ticks,.cc-nodes) button:enabled:active>span{scale:.92}
+.book .cc .cc-ticks button[aria-current]{font-weight:630;color:var(--accent);text-decoration:none}
+.cc-ticks button span:after{content:"";position:absolute;bottom:-1px;height:1.5px;left:0;right:0;background:currentColor;scale:0 1;transition:scale calc(.32s * var(--duration)) var(--ease)}
+.cc-ticks button[aria-current] span:after{scale:1}
+.cc-5 .cc-nodes button[aria-current] small{animation:stepText calc(.28s * var(--duration)) var(--ease)}
+@keyframes stepText{from{opacity:.2;translate:0 2px}}

@@ -1,0 +1,28 @@
+.h-ui{width:min(100%,280px);font:15px/1.52 var(--sans);position:relative;text-align:left;font-variant-numeric:tabular-nums}
+.h-mesh{display:block;height:auto;max-width:100%;pointer-events:none}
+.h-ui input{font:inherit;min-width:0;color:inherit;background:none;border:0;border-radius:0}
+.h-ui input::placeholder{color:var(--small)}
+.h-ui :focus-visible{outline:1.5px solid var(--accent);outline-offset:3px}
+.h-ui button{transition-duration:calc(.23s * var(--duration))}
+.book.still .h-ui *,.book.still .h-ui *:before,.book.still .h-ui *:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+.specimen:has(.h-ui:focus-within){z-index:2}
+.h-ui [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.h-ui *{scroll-behavior:auto!important}}
+
+.h-petal-reveal{position:relative;min-width:0}
+.h-petal-face{position:relative;min-width:0;z-index:2}
+.h-petal-reveal[data-kind=dialog]{width:min(362px,100%)}
+.h-petal-face>:is(.h-mboard,.h-b-menu,.h-mleaflet,.es-paper,.g-popup){background:transparent;box-shadow:none;border-color:transparent}
+.h-petal-deposit{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:0;border-radius:10px;filter:drop-shadow(0 1px 1px #28273838)}
+[data-kind=calendar]>.h-petal-deposit{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;border-radius:12px;filter:drop-shadow(0 1px 1px #31251b24) drop-shadow(0 4px 6px #31251b0e)}
+.mono [data-kind=calendar]>.h-petal-deposit{filter:drop-shadow(0 1px 1px #26252324) drop-shadow(0 4px 6px #31251b0e)}
+.night [data-kind=calendar]>.h-petal-deposit{filter:drop-shadow(0 3px 6px #0003)}
+.h-dreveal .h-petal-reveal{margin-top:6px}
+.h-dreveal .h-petal-face{padding:3px 5px 6px}
+
+[data-kind=dialog]>.h-petal-deposit{border-radius:16px}
+[data-kind=alert]>.h-petal-deposit{border-radius:8px}
+[data-kind=wind]>.h-petal-deposit{border-radius:0}
+.mono .h-petal-deposit{filter:drop-shadow(0 .6px .65px #27252a42)}
+.night .h-petal-deposit{filter:drop-shadow(0 1px 1px #0005)}
+.grid .scene:has(.h-d91,.h-d94){align-items:start;padding-top:34px}

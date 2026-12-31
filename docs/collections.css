@@ -1,0 +1,254 @@
+/* The two collections share the same shell, index and search. */
+.collections{position:relative;display:flex;align-items:center;gap:1.4rem;height:var(--top);margin-left:22px;flex:none}
+.collections a,.github{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.collections a{height:100%;font-size:15px;letter-spacing:.04em}
+.collections a:hover,.collections a[aria-current],.github:hover{color:var(--ink)}
+.collections a[aria-current]{font-weight:650}
+.collections i{position:absolute;bottom:0;left:0;width:2.25em;background:var(--ink);height:2px;transition:left .42s cubic-bezier(.2,.8,.2,1),width .4s}
+[data-collection=plants] .collections i{left:calc(100% - 3.35em);width:3.35em}
+.github{margin:0 6px}
+.github svg{display:block}
+.top .search{margin-left:auto}
+.top{padding-right:max(21px,env(safe-area-inset-right,0px))}
+.top .results{z-index:4}
+.top .results li span{font-family:var(--sans)}
+:root[data-collection=plants]{--dot:#e7e4df;--plant-line:#dedbd5}
+:root[data-collection=plants][data-theme=dark]{--bg:#0b0b0b;--surface:#121212;--chip:#1c1c1c;--chip2:#292929;--line:#282828;--plant-line:#343434;--dot:#1d1d1d;--muted:#aaa8a3;--faint:#88847e}
+.jt-fall{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;z-index:2147483646;pointer-events:none}
+#plantSide small,.plant-card small{font:12px var(--mono);color:var(--muted)}
+#plantSide small{margin-left:auto}
+#plantSide .plant-index>summary{font-size:13px;font-weight:500;color:var(--muted);padding:14px 10px 5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.plant-index summary::-webkit-details-marker{display:none}
+.plant-index summary::after{content:'';width:6px;height:6px;transform:rotate(-45deg);border:solid currentColor;border-width:0 1px 1px 0;opacity:.6}
+.plant-index[open] summary::after{transform:rotate(45deg)}
+@media(max-width:860px){
+ #plantSide .plant-index>summary{font-size:14px;padding:11px 10px;color:var(--ink)}
+ #plantSide details>a{padding:9px 12px 9px 25px}
+ #plantSide{max-height:52svh;overflow-y:auto;overscroll-behavior:contain}
+}
+#herbs{--bloom-time:.56s;--petal-ease:cubic-bezier(.2,.7,.22,1);--sheet-top:calc(var(--top) + env(safe-area-inset-top,0px))}
+.garden-intro{display:flex;position:relative;align-items:center;min-height:clamp(142px,12.5vw,188px);margin-top:-18px;isolation:isolate}
+.garden-intro h1{display:flex;gap:13px;align-items:center;margin:0;font:550 clamp(40px,3.7vw,56px)/1.18 "Songti SC",STSong,serif;letter-spacing:.105em;white-space:nowrap}
+.garden-intro h1 span{border:1px solid currentColor;color:#94594d;border-radius:3px;padding:3px 2px;font:600 12px/1.1 "Songti SC",STSong,serif;writing-mode:vertical-rl;letter-spacing:.1em}
+[data-theme=dark] .garden-intro h1 span{color:#daa697}
+.garden-intro p{margin:12px 0 0;font-size:14px;color:var(--muted)}
+#cover{position:absolute;right:-1%;width:min(66%,550px);max-width:calc(100% - 170px);aspect-ratio:680/232}
+.plum-branch{display:block;width:100%;cursor:pointer;border:0;background:none;padding:0;animation:take-root .78s var(--petal-ease) both;transform-origin:top right}
+.plum-branch canvas{mask-image:linear-gradient(to left,transparent,#000 8%);display:block;width:100%;height:auto}
+@keyframes take-root{from{opacity:0;transform:rotate(-3deg);clip-path:inset(0 0 0 82%)}to{opacity:1;transform:none;clip-path:inset(0)}}
+.plant-options{padding:12px 0;display:flex;align-items:center;gap:20px;position:sticky;top:var(--sheet-top);background:var(--bg);z-index:5;border-bottom:1px solid var(--line);margin-bottom:28px}
+.plant-options [data-choices]{display:flex;background:var(--chip);padding:3px;border-radius:10px;gap:1px}
+.plant-options>div:last-child,.plant-options .play{margin-left:auto}
+.plant-options [data-mode],.plant-actions button,.plant-variants a,.retry{padding:6px 14px;border:none;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;transition:background .23s,color .23s,box-shadow .23s,transform .2s}
+.plant-options [data-mode]:hover,.plant-variants a:hover{color:var(--ink)}
+.plant-options [data-mode][aria-pressed=true],.plant-variants [aria-current]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px #0001;font-weight:600}
+.plant-options [data-mode]:active,.plant-actions button:active{transform:scale(.94)}
+.plant-group{scroll-margin-top:78px}
+.plant-group+.plant-group{margin-top:44px}
+.plant-group h2{display:flex;align-items:baseline;gap:12px;font:650 22px/1.4 var(--sans);margin:0 0 16px}
+.plant-group h2 small{font:400 13px var(--mono);color:var(--muted)}
+.plant-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr));gap:16px;align-items:start}
+.plant-card,.plant-preview{background:var(--surface);border:1px solid var(--line);border-radius:16px;min-width:0;transition:border-color .2s,box-shadow .2s}
+.plant-card:hover,.plant-card:focus-within{border-color:var(--plant-line);box-shadow:var(--shadow)}
+.plant-card{position:relative;container-type:inline-size}
+.plant-card>a,.plant-neighbours{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.plant-card>a{padding:12px 14px;border-top:1px solid var(--line);font-size:14px;font-weight:600;text-decoration:none;min-height:48px;border-radius:0 0 16px 16px}
+.plant-card>a:hover{background:var(--chip)}
+.plant-card>a span{display:flex;align-items:baseline;gap:7px}
+.plant-card>a em{font:13px "Songti SC",STSong,serif;color:var(--muted);text-align:right}
+.plant-slot{width:100%;min-width:0}
+.plant-card :is(.plant-slot,.plant-movie),.plant-preview{min-height:190px;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:14px 9px}
+.plant-card :is(.plant-slot,.plant-movie){--plant-scale:.83}
+@container (max-width:248px){.plant-card :is(.plant-slot,.plant-movie){--plant-scale:.745}}
+@container (min-width:300px){.plant-card :is(.plant-slot,.plant-movie){--plant-scale:.95}}
+#herbs[aria-busy] .plant-slot::after{content:'花正在开…';display:block;color:var(--muted);font-size:13px;text-align:center;animation:bud-load .6s both}
+@keyframes bud-load{0%,70%{opacity:0}100%{opacity:1}}
+#herbs .plant-slot.is-ready{animation:unfold var(--bloom-time) var(--petal-ease)}
+@keyframes unfold{from{opacity:.15}to{opacity:1}}
+.plant-detail{color:var(--muted);container-type:inline-size}
+.plant-detail .head{margin-top:18px}
+.plant-detail h1,.plant-detail .sec h2{color:var(--ink)}
+.plant-detail>.eyebrow{text-decoration:none}
+.plant-variants{display:flex;flex-wrap:wrap;gap:4px}
+.plant-variants a{padding:7px 11px;text-decoration:none}
+.plant-variants [aria-current]{box-shadow:none;background:var(--chip2)}
+#plant-demo{margin-top:18px}
+.plant-detail .plant-options{position:static;margin-bottom:0;border:0}
+.plant-preview{padding:36px 12px;min-height:330px;container-type:inline-size}
+.plant-preview :is(.plant-slot,.plant-movie){--plant-scale:1.25}
+@container(max-width:389px){.plant-preview :is(.plant-slot,.plant-movie){--plant-scale:1}}
+@container(max-width:296px){.plant-preview :is(.plant-slot,.plant-movie){--plant-scale:.83}}
+.plant-actions{margin-block:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.plant-actions button,.retry{background:var(--chip);color:var(--ink)}
+.plant-actions button:first-child{background:var(--ink);color:var(--bg)}
+.plant-actions button:disabled{opacity:.6}
+.plant-actions output{font-size:13px}
+.plant-detail pre{display:block;overflow:auto;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;font:13px/1.6 var(--mono);color:var(--ink)}
+.plant-neighbours{border-top:1px solid var(--line);margin-top:44px;padding-top:22px}
+.plant-neighbours a{color:var(--ink);text-decoration:none}
+@media(max-width:860px){
+  .collections{margin-left:6px;height:42px;gap:18px}
+  .github{margin:0 0 0 auto}
+  .top .dn{margin-left:0}
+  .top .search{width:100%}
+  .plant-options{position:static}
+  .plant-group{scroll-margin-top:56px}
+  .garden-intro{margin-top:-9px}
+  html{scroll-padding-top:122px}
+}
+@media(max-width:580px){
+  .github span{display:none}
+  .top{padding:5px max(21px,env(safe-area-inset-right,0px)) 9px 14px;gap:6px 10px}
+  .brand{gap:5px}
+  .brand b{font-size:17px}
+  .brand svg{width:24px}
+  .collections{gap:14px;margin-left:2px}
+  .collections a{font-size:14px}
+  .github{width:32px;min-height:38px}
+  .garden-intro{min-height:112px}
+  .garden-intro h1{font-size:33px;gap:5px}
+  .garden-intro h1 span{font-size:10px}
+  .garden-intro p{font-size:12px;margin-top:7px}
+  #cover{width:62%;max-width:calc(100% - 124px)}
+  .plant-options{gap:5px;justify-content:space-between;padding-top:4px;margin-bottom:20px}
+  .plant-options>div:last-child{margin-left:0}
+  .plant-options [data-mode]{padding:7px clamp(5px,2.4vw,13px);font-size:13px}
+  .plant-cards{grid-template-columns:minmax(0,1fr);gap:14px}
+  .plant-card :is(.plant-slot,.plant-movie){min-height:170px}
+  .plant-actions button{font-size:13px;padding:8px}
+  .plant-detail h1{font-size:32px}
+  .plant-group h2{font-size:20px}
+}
+@media(max-width:365px){
+  .top{padding-inline:9px 21px;column-gap:5px}
+  .brand svg{display:none}
+  .collections{gap:10px}
+  .collections a{font-size:13px}
+  .plant-options [data-mode]{padding-inline:5px}
+  .plant-options{gap:3px}
+  .garden-intro h1{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){
+ .collections i,.plant-actions button,.plant-options [data-mode],.plant-card{transition:none}
+ .plum-branch,#herbs .plant-slot.is-ready,#herbs[aria-busy] .plant-slot::after{animation:none}
+}
+
+/* Keep the real controls under the silent sample. The first touch reaches
+   the real control and cancels the running sequence in capture phase. */
+#herbs [hidden]{display:none!important}
+.plant-stage{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+.plant-stage>div{grid-area:1/1;min-width:0}
+.performing .plant-slot{opacity:0!important;animation:none!important}
+.plant-movie{pointer-events:none}
+.plant-group h2{align-items:center}
+.plant-group h2 .play{margin-left:auto}
+#herbs .play,.plant-compare{height:35px;justify-content:center;min-width:105px;transition:color .16s,background .16s,border-color .16s}
+#herbs .play:disabled,.plant-compare:disabled{opacity:.5;cursor:wait}
+#herbs .floating-stop{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));right:24px;z-index:10;box-shadow:0 4px 18px #0002;min-width:88px}
+.plant-views,.plant-axis,.plant-compare{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plant-views{gap:12px;margin:22px 0 4px}
+.plant-compare{margin-left:auto;padding:0 12px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);cursor:pointer;font:500 13px var(--sans)}
+.plant-compare:hover{border-color:var(--faint)}
+.plant-compare[aria-expanded=true] svg{display:none}
+.plant-compare[aria-expanded=true]::before{content:'×';font:18px/1 var(--sans)}
+.plant-axis button{color:var(--muted);background:none;border:none;border-radius:8px;padding:8px 11px;cursor:pointer}
+.plant-axis button:hover{color:var(--ink)}
+.plant-axis button[aria-pressed=true]{font-weight:600;background:var(--chip2);color:var(--ink)}
+.plant-axis,.plant-variants{flex:1 1 auto}
+.plant-options{flex-wrap:wrap;row-gap:9px}
+.plant-knobs{display:flex;align-items:center;gap:inherit;flex-wrap:wrap}
+.plant-detail .plant-options{padding-bottom:16px}
+#plant-results{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#plant-results:is([data-count="2"],[data-count="4"]){grid-template-columns:repeat(2,minmax(0,1fr))}
+#plant-results[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plant-preview:focus-within,.plant-card:focus-within{position:relative;z-index:3}
+figure.plant-preview{margin:0;padding:13px 12px 24px;min-height:235px;grid-template-rows:auto 1fr;gap:8px}
+.plant-preview figcaption{font-size:14px;line-height:1.6;letter-spacing:.035em;color:var(--muted);padding-left:5px}
+.plant-preview .plant-stage{width:100%}
+@container(max-width:259px){.plant-preview :is(.plant-slot,.plant-movie){--plant-scale:.75}}
+@container(max-width:227px){.plant-preview :is(.plant-slot,.plant-movie){--plant-scale:.66}}
+@container(max-width:204px){.plant-preview :is(.plant-slot,.plant-movie){--plant-scale:.58}}
+@container(max-width:179px){.plant-preview :is(.plant-slot,.plant-movie){--plant-scale:.49}}
+@container(max-width:145px){.plant-preview :is(.plant-slot,.plant-movie){--plant-scale:.4}}
+@media(max-width:1300px){
+ .plant-options{gap:10px}
+ .plant-options [data-mode]{padding-inline:10px}
+}
+@media(max-width:680px),(min-width:861px) and (max-width:1000px){
+ .plant-variants,.plant-axis{font-size:13px;gap:3px}
+ .plant-variants a,.plant-axis button{padding:7px}
+ .plant-options{gap:7px}
+ .plant-options [data-mode]{padding:8px 7px;font-size:13px}
+ #plant-results{gap:9px}
+ figure.plant-preview{padding:10px 6px 15px;min-height:178px}
+ .plant-preview figcaption{font-size:13px}
+ .plant-views{gap:7px}
+}
+@media(max-width:580px){
+ #plant-demo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+ .plant-detail .plant-views,.plant-detail .plant-options{display:contents}
+ .plant-variants,.plant-axis{grid-column:1/-1;grid-row:1}
+ .plant-views .plant-variants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .plant-compare{grid-column:1;grid-row:2;justify-self:start;margin-left:0}
+ #plant-demo .play{grid-column:2;grid-row:2;min-width:106px}
+ .plant-knobs{grid-column:1/-1;grid-row:3;justify-content:space-between}
+ #plant-results{grid-column:1/-1;grid-row:4}
+ .plant-options [data-mode]{padding-inline:clamp(5px,1.9vw,10px)}
+ #plant-results[data-count="3"]{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:6px}
+ #plant-results[data-count="3"]>figure{flex:0 0 45%;scroll-snap-align:start}
+ #plant-results[data-count="3"]>figure:last-child{scroll-snap-align:end}
+ #plant-results[data-root="14"] figure{min-height:155px}
+
+}
+@media(max-width:398px){
+ .plant-options,.plant-knobs{gap:4px}
+ .plant-options [data-mode]{padding-inline:4px;font-size:12px}
+ .plant-axis button{font-size:12px;padding:8px 5px}
+ .plant-compare{padding-inline:8px}
+}
+
+@container(max-width:295px){
+ #plant-results:is([data-root="14"],[data-root="05"]) .plant-preview :is(.plant-slot,.plant-movie){--plant-scale:1.04}
+}
+@container(max-width:230px){
+ #plant-results[data-root="05"] .plant-preview :is(.plant-slot,.plant-movie){--plant-scale:.84}
+}
+@container(max-width:180px){
+ #plant-results[data-root="05"] .plant-preview :is(.plant-slot,.plant-movie){--plant-scale:.68}
+}
+@container(max-width:144px){
+ #plant-results[data-root="05"] .plant-preview :is(.plant-slot,.plant-movie){--plant-scale:.55}
+}
+@container(max-width:205px){
+ #plant-results[data-root="14"] .plant-preview :is(.plant-slot,.plant-movie){--plant-scale:.84}
+}
+@container(max-width:151px){
+ #plant-results[data-root="14"] .plant-preview :is(.plant-slot,.plant-movie){--plant-scale:.72}
+}
+@container(max-width:89px){
+ #plant-results[data-root="14"] .plant-preview :is(.plant-slot,.plant-movie){--plant-scale:.65}
+}
+
+@container(min-width:755px){
+ #plant-demo:not(:has(.plant-variants)):has(.plant-axis[hidden]){display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+ #plant-demo:not(:has(.plant-variants)):has(.plant-axis[hidden]) :is(.plant-views,.plant-options){display:contents}
+ #plant-demo:not(:has(.plant-variants)):has(.plant-axis[hidden]) .plant-knobs{order:-1;gap:10px}
+ #plant-demo:not(:has(.plant-variants)):has(.plant-axis[hidden]) .play{margin-left:0}
+ #plant-results{flex:1 0 100%}
+}
+
+/* Keep a daylight and a night sample legible on either page theme. */
+.plant-preview[data-night=false]{--surface:#fdfcfa;--muted:#75716a;--line:#e7e5e0;color-scheme:light}
+.plant-preview[data-night=true]{--surface:#121212;--muted:#aaa8a3;--line:#282828;color-scheme:dark}
+.plant-preview[data-night]{transition:background-color .36s var(--petal-ease),border-color .36s}
+@media(max-width:680px){
+ .plant-options [data-mode]{padding-inline:clamp(4px,1.6vw,10px)}
+ .plant-knobs,.plant-axis{gap:4px}
+ .plant-axis button{padding-inline:6px}
+}
+@media(max-width:365px){
+ #herbs .plant-options [data-mode]{padding-inline:3px}
+ .plant-axis button{padding-inline:4px;font-size:12px}
+ .plant-options,.plant-knobs{gap:3px}
+}
+@media(prefers-reduced-motion:reduce){.plant-preview[data-night]{transition:none}}

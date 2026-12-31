@@ -1,0 +1,35 @@
+.fern .sensitive{position:relative;width:min(100%,288px);--axis:77px;--fold:0;border-block:1px solid var(--line)}
+.fern .question{display:flex;width:100%;align-items:center;min-height:62px;padding-left:var(--axis);text-align:left;font:600 16px/1.52 var(--sans);letter-spacing:0;user-select:none;-webkit-user-select:none}
+.fern .question canvas{position:absolute;left:0;top:0;width:76px;height:154px;cursor:ns-resize;touch-action:none;clip-path:inset(0 0 calc((1 - var(--fold))*92px) 0)}
+.fern .question .ic{margin-left:auto;color:var(--dim);width:16px;height:16px;transform:rotate(calc(-180deg * var(--fold)));transition:scale .2s,color .25s}
+.fern .question:is(:hover,:focus-visible) .ic{color:var(--ink);scale:1.12}
+.fern .question:active .ic{scale:.86}
+.fern .leafGap{display:grid;padding-left:var(--axis);grid-template-rows:var(--tracks,0fr)}
+.fern .answer{overflow:hidden;min-height:0;color:var(--ink);font:14px/26px var(--sans)}
+.fern .answer p{display:flex;gap:10px;--shown:clamp(0,calc(var(--fold)*3.8 - var(--i)*1.08 - .28),1);opacity:var(--shown);translate:calc((var(--shown) - 1)*6px) 0}
+.fern .answer p:last-child{padding-bottom:14px}
+.fern .answer b{flex:none;color:var(--dim);font-weight:400;letter-spacing:.06em}
+.fern .scene{align-items:start}
+.book:not(.embedded) .fern .example{margin-top:25px}
+@container (max-width:262px){
+.fern .sensitive{--axis:68px}
+.fern .question{font-size:14px}
+.fern .question canvas{left:-6px}
+.fern .answer p{gap:6px;font-size:13px}
+}
+.fern .g-work.fan-note{position:relative;width:min(100%,256px);text-align:left}
+.fern .fan-note .g-fold-head{z-index:1;display:flex;align-items:center;justify-content:space-between;height:56px;width:100%;padding:0 0 0 3px;font:600 16px/1.5 var(--sans);letter-spacing:.02em}
+.fern .fan-note .g-fold-head>span:first-child{bottom:0}
+.fern .fan-note .g-fold-head .g-grip{position:absolute;inset:0 20px auto auto;width:72px;overflow:hidden;cursor:ns-resize;touch-action:pan-x}
+.fern .fan-note .g-grip canvas{top:0;left:0;bottom:auto}
+.fern .fan-note .g-chevron{margin-right:4px}
+.fan-details{display:grid;min-height:0;font:14px/28px var(--sans);letter-spacing:0}
+.fan-details>div{overflow:hidden;min-height:0}
+.fan-details p{display:flex;gap:14px;align-items:baseline;padding-left:3px}
+.fan-details p>span{color:var(--dim);flex:none}
+@container(max-width:248px){.fern .fan-note .g-fold-head .g-grip{right:12px}.fan-details p{gap:8px;font-size:13px}}
+.fern .fan-note .g-fold-head:focus-visible{outline:none}
+.fern .fan-note .g-fold-head:focus-visible>span:first-child{outline:1.5px solid currentColor;outline-offset:5px;border-radius:2px}
+.fern .fan-note .g-fold-head[data-jt-touch]:focus-visible>span:first-child{outline:none}
+.pond .poolFlower.lotus-recede-leave-active{animation:none;transition:opacity calc(.34s * var(--duration)),scale calc(.39s * var(--duration)) var(--ease),rotate calc(.39s * var(--duration)) var(--ease)}
+.pond .poolFlower.lotus-recede-leave-to{opacity:0;scale:.56;rotate:-14deg}

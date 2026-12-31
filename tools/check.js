@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path');
 const C = path.resolve(__dirname, '..', 'docs', 'c');
 (async () => {
   const ids = fs.readdirSync(C).filter(f => f.endsWith('.html')).map(f => f.slice(0, -5));
-  const b = await chromium.launch(), bad = [];
+  const b = await chromium.launch({executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}), bad = [];
   await Promise.all([0, 1, 2, 3].map(async w => {
     const p = await b.newPage({ viewport: { width: 375, height: 640 } });
     for (let i = w; i < ids.length; i += 4) {

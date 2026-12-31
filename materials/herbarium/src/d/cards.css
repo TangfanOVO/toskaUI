@@ -1,0 +1,56 @@
+.dcard{width:100%;position:relative;color:var(--ink);font:14px/1.55 var(--sans);text-align:left;--time:calc(.56s * var(--duration));--green:#e8ede7;--tea:#f2e9e6;--wash:#f7f4ec}
+.night .dcard{--green:#19252a;--tea:#211c24;--wash:#202124}
+.mono .dcard{--green:var(--paper);--tea:var(--paper);--wash:var(--paper)}
+.dcard button{display:block;width:100%;color:inherit;position:relative;text-align:left;font:inherit;-webkit-touch-callout:none}
+.dcard button:disabled{opacity:1}
+.dcard strong{display:block;font:600 21px/1.36 var(--serif);letter-spacing:.018em}
+.dcard .dc-blurb{display:block;font-size:13px;color:var(--dim);line-height:1.65;margin-top:6px}
+.dcard .dc-read{display:flex;align-items:center;gap:6px;color:var(--ink);font:500 12px/1.6 var(--sans);margin-top:12px;letter-spacing:.055em}
+.dcard .dc-read svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.45;fill:none;transition:transform var(--time) var(--ease)}
+.dcard .dc-flora{display:block;position:absolute;pointer-events:none;aspect-ratio:1;object-fit:contain;height:auto}
+.dcard .dc-date,.dc-face small{display:flex;align-items:center;gap:8px;color:var(--dim);letter-spacing:.16em;font-size:11px;margin-bottom:8px}
+.dc-magnolia{background:var(--green);border-radius:4px;box-shadow:inset 0 0 0 1px var(--line)}
+.dc-magnolia button{isolation:isolate;padding:15px 0 14px 6%;border-radius:inherit;overflow:hidden}
+.dc-magnolia .dc-copy{display:block;position:relative;z-index:1}
+.dc-magnolia .dc-date i{font:italic 13px/1 Georgia,serif;letter-spacing:.045em}
+.dc-magnolia .dc-flora{right:-.6%;width:53%;bottom:0}
+.dc-magnolia .dc-read svg{transition:none;transform:rotateX(calc(180deg * var(--bloom)))}
+/* The blossom and the lower leaf share the same physical hinge. */
+.dc-magnolia .dc-fold{display:grid}
+.dc-fold>div{overflow:hidden;min-height:0;perspective:520px}
+.dc-fold p{margin:0 6%;padding:2px 0 16px;font:14px/1.8 var(--serif);letter-spacing:.035em;text-wrap:pretty;transform-origin:85% 0;transform:rotateX(calc(-78deg * (1 - var(--bloom)))) rotateZ(calc(-2deg * var(--lift)));opacity:clamp(0,calc((var(--bloom) - .08)*1.8),1);clip-path:ellipse(calc(146% * var(--bloom)) calc(168% * var(--bloom)) at 87% 0)}
+.dc-magnolia{border-bottom-right-radius:calc(4px + 34px * var(--lift)) calc(4px + 20px * var(--lift));overflow:hidden}
+.dc-ginkgo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.dc-ginkgo label{height:162px;position:relative;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;padding:12px 13px;isolation:isolate;touch-action:manipulation;user-select:none;background:var(--paper);border-radius:7px;color:var(--dim);box-shadow:inset 0 0 0 1px var(--rim);transition:box-shadow .22s,background-color .54s,color .23s;-webkit-tap-highlight-color:transparent}
+.dc-ginkgo label.picked{box-shadow:inset 0 0 0 1.3px var(--ink);background:var(--wash);color:var(--ink)}
+.dc-ginkgo label:has(:disabled){cursor:default}
+.dc-ginkgo label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.dc-ginkgo input{width:15px;height:15px;position:absolute;top:15px;right:13px;border:1px solid var(--rim);border-radius:50%;margin:0;cursor:inherit;appearance:none;background:none;color:var(--ink);outline:0;display:grid;place-items:center}
+.dc-ginkgo input:checked{border-color:currentColor}
+.dc-ginkgo input:before{display:block;content:"";background-color:currentColor;width:9px;height:9px;border-radius:50%;transform:scale(0);transition:transform calc(.25s * var(--duration)) var(--spring)}
+.dc-ginkgo input:checked:before{transform:scale(1)}
+.dc-ginkgo strong{font-size:16px}
+.dc-ginkgo time{font:21px/1.1 Georgia,serif;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.015em}
+.dc-ginkgo .dc-flora{width:111px;left:50%;top:27px;translate:-50%;z-index:-1}
+.dc-camellia button{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.dc-camellia button:active{cursor:grabbing}
+.dc-board{isolation:isolate;overflow:hidden;position:relative;width:100%;display:block;height:162px;border-radius:6px;background:var(--tea);box-shadow:inset 0 0 0 1px var(--line)}
+.dc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-left:53%}
+.dc-board .g-surface{width:100%!important;height:100%;object-fit:fill;position:absolute;inset:0}
+.dc-board .dc-face{pointer-events:none;transform-origin:53% center}
+.dc-board .dc-answer{align-items:center;text-align:center;padding:0;transform-origin:center;color:var(--ink)}
+/* Reveal the upper and lower labels as their petals clear the text. */
+.dc-board .dc-answer em{opacity:clamp(0,calc((var(--open) - .765) * 4.4),1)}
+.dc-board .dc-answer small{opacity:clamp(0,calc((var(--open) - .82) * 5.6),1)}
+.dc-board .dc-answer .dc-read{margin-top:3px;opacity:clamp(0,calc((var(--open) - .78) * 5),1)}
+.dc-answer strong{font-size:26px}
+.dc-answer em{display:block;font:italic 13px/1.6 Georgia,serif;margin:7px 0 9px}
+.dc-answer small,.dc-answer .dc-read{color:inherit}
+.dc-camellia .dc-read{margin-top:15px}
+.dc-camellia .dc-read svg{translate:calc(4px * var(--open))}
+@media (forced-colors:active){.dc-ginkgo input{appearance:auto}.dc-ginkgo input:before{display:none}.dc-ginkgo label.picked{outline:1px solid}}
+
+
+.book.mono .dcard canvas[data-mode=software]{filter:none}
+.dc-magnolia:has(button:focus-visible:not([data-jt-touch])){outline:2px solid var(--accent);outline-offset:3px}
+.dc-magnolia button:focus-visible{outline:none}

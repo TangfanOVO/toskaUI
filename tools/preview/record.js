@@ -6,7 +6,7 @@ const ROOT = path.resolve(__dirname, '..', '..'), GRID = path.join(ROOT, 'previe
 (async () => {
   const jobs = JSON.parse(fs.readFileSync(path.join(GRID, 'jobs.json')));
   const only = process.argv[2] ? process.argv[2].split(',') : null, FPS = +(process.argv[3] || 12), SECS = +(process.argv[4] || 10.5);
-  const b = await chromium.launch();
+  const b = await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});
   for (const j of jobs) {
     if (only && !only.includes(j.name)) continue;
     const ctx = await b.newContext({ viewport: { width: j.w, height: j.h }, deviceScaleFactor: 1 });

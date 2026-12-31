@@ -523,15 +523,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outli
 .hovfx{filter:url(#solid)}
 .dhov{position:relative;display:inline-block;margin-bottom:170px}
 .hovfx{position:absolute;left:50%;top:-60px;width:400px;height:330px;margin-left:-200px;pointer-events:none;z-index:4}
-.hovlink{position:relative;font-size:15px;font-weight:600;color:var(--ink);text-underline-offset:3px}
+.hovlink{position:relative;background:none;border:0;padding:0 8px;font:inherit;font-weight:600;line-height:32px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .hovcard{position:absolute;left:50%;top:calc(100% + 12px);width:270px;height:142px;margin-left:-135px;padding:16px 18px;z-index:5;color:var(--card-ink);text-align:left;transform-origin:50% 50%}
 .hvtop{display:flex;align-items:center;gap:10px}
 .hvav{width:38px;height:38px;border-radius:50%;background:var(--card-ink);color:var(--card);display:flex;align-items:center;justify-content:center;font-weight:700}
 .hvtop b{display:block;font-size:14.5px}
-.hvtop span{font-size:12.5px;color:var(--card-muted)}
-.hovcard p{margin:10px 0 8px;font-size:13px;line-height:1.5}
-.hvstat{display:flex;gap:14px;font-size:12.5px;color:var(--card-muted)}
-.hvstat b{color:var(--card-ink)}
+.hvtop div span{font-size:12.5px;color:var(--card-muted)}
+.hovcard p{margin:6px 0 4px;font-size:13px;line-height:1.5}
+.hvstat{display:block;font-size:12.5px;color:var(--card-muted)}
 .drw-fx{filter:url(#solid)}
 .drw-layer{position:fixed;inset:0;z-index:50}
 .drw-layer[hidden]{display:none}
@@ -565,17 +564,19 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outli
 .nvtrig{position:relative;z-index:5;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#fff;mix-blend-mode:difference;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
 .nvtrig span{font-size:11px;opacity:.6}
 .nvtrig:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-.nvpanel{position:absolute;left:50%;top:calc(100% + 10px);width:340px;margin-left:-170px;padding:14px;z-index:5;color:var(--card-ink);transform-origin:50% 50%}
-.nvpanel.wide{width:400px;margin-left:-200px}
-.nvfeat{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px;margin-bottom:6px;border-bottom:1px solid var(--card-muted)}
+.nvpanel{position:absolute;left:50%;top:calc(100% + 10px);--nv-width:min(340px,100vw - 24px);width:var(--nv-width);margin-left:calc(var(--nv-width) / -2);padding:12px;z-index:5;color:var(--card-ink);transform-origin:50% 50%}
+.nvpanel.wide{--nv-width:min(400px,100vw - 24px)}
+.nvfeat{display:flex;align-items:baseline;gap:10px;padding:3px 12px 9px;margin-bottom:4px;border-bottom:1px solid var(--card-muted)}
 .nvfeat b{font-size:15px}
 .nvfeat span,.nvpanel a span{font-size:12.5px;color:var(--card-muted);line-height:1.45}
 .nvlinks,.nvgrid{margin:0;padding:0;list-style:none}
 .nvgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.nvpanel a{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:8px;color:inherit;text-decoration:none}
+.nvpanel a{display:flex;flex-direction:column;gap:2px;padding:7px 12px;border-radius:8px;color:inherit;text-decoration:none}
 .nvpanel a b{font-size:13.5px}
 .nvpanel a:hover b,.nvpanel a:focus-visible b{text-decoration:underline;text-underline-offset:3px}
 .nvpanel a:focus-visible{outline:2px solid var(--card-ink);outline-offset:-2px}
+.nvcurrent{position:absolute;top:calc(100% + 24px);left:0;right:0;text-align:center;color:var(--muted);font-size:13px}
+.nvlinks a[aria-current],.nvgrid a[aria-current]{text-decoration:underline;text-underline-offset:3px}
 .ctxfx{filter:url(#solid)}
 /* 右键菜单 */
 .ctxarea{position:relative;width:min(560px,100%);height:230px;border:1.5px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -601,9 +602,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outli
 .tundo:focus-visible{outline:2px solid var(--card-ink);outline-offset:1px}
 .tundo{flex:none;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--card-muted);background:transparent;color:var(--card-ink);font:inherit;font-size:12.5px;cursor:pointer}
 .tcol{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
-.tsarea{position:relative;width:100%;max-width:300px;height:110px}
+.tsarea{position:relative;width:100%;max-width:300px;height:196px}
 .tsarea canvas{position:absolute;left:-40px;top:-60px;width:calc(100% + 80px);height:calc(100% + 190px);pointer-events:none;filter:url(#solid)}
-.tsitem{position:absolute;left:0;top:0;width:260px;height:60px;display:flex;align-items:center;gap:10px;padding:0 10px 0 16px;color:var(--card-ink);text-align:left;transform-origin:50% 50%;will-change:transform,opacity}
+.tsitem{opacity:0;position:absolute;left:0;top:0;width:260px;height:60px;display:flex;align-items:center;gap:10px;padding:0 10px 0 16px;color:var(--card-ink);text-align:left;transform-origin:50% 50%;will-change:transform,opacity}
 .tsitem .tt{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.35}
 .tsitem strong{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tsitem span{font-size:12.5px;color:var(--card-muted)}
@@ -1387,14 +1388,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outli
       <span class="cap">悬浮卡片</span>
       <div class="dhov" id="hovWrap">
         <canvas class="hovfx" aria-hidden="true"></canvas>
-        <a class="hovlink" id="hovLink" href="https://reka-ui.com" target="_blank" rel="noopener" aria-describedby="hovCard">@reka-ui</a>
+        <button type="button" class="hovlink" id="hovLink" aria-pressed="false" aria-controls="hovCard" aria-describedby="hovCard">@toska</button>
         <div class="hovcard" id="hovCard" role="tooltip" hidden>
-          <div class="hvtop"><span class="hvav" aria-hidden="true">R</span><div><b>Reka UI</b><span>@reka-ui</span></div></div>
-          <p>给 Vue 用的无样式组件库：开源，能用键盘，读屏友好。</p>
-          <div class="hvstat"><span><b>2,900</b> 关注</span><span><b>6</b> 年</span></div>
+          <div class="hvtop"><span class="hvav" aria-hidden="true">T</span><div><b>幡幡</b><span>@toska</span></div></div>
+          <p>在做 toskaUI。把一朵云捏成按钮，松手时看它冒出几团小云。</p>
+          <span class="hvstat">点一下名字，留住名片</span>
         </div>
       </div>
-      <p class="tip">在链接上停一会儿（或者用键盘聚焦），卡片从下面 q 弹鼓出来；移开一会儿，化成小云散掉</p>
+      <p class="tip">悬停或聚焦名字时，名片从下方鼓起。移开时化成小云散去。点一下固定，再点一下收起。</p>
     </div>
     <div class="demo">
       <span class="cap">抽屉</span>
@@ -1435,30 +1436,30 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outli
     </div>
     <div class="demo">
       <span class="cap">导航菜单</span>
-      <nav class="dnav" id="navmenu" aria-label="主导航">
+      <nav class="dnav" id="navmenu" aria-label="烟云组件">
         <canvas aria-hidden="true"></canvas>
         <ul class="nvlist">
-          <li><button type="button" class="nvtrig" id="nvt1" aria-expanded="false" aria-controls="nv1">开始 <span aria-hidden="true">▾</span></button>
+          <li><button type="button" class="nvtrig" id="nvt1" aria-expanded="false" aria-controls="nv1">基础 <span aria-hidden="true">▾</span></button>
             <div class="nvpanel" id="nv1" hidden>
-              <div class="nvfeat"><b>Reka UI</b><span>给 Vue 用的无样式组件：开源，能用键盘，读屏友好。</span></div>
+              <div class="nvfeat"><b>烟云</b><span>从这三个动作开始</span></div>
               <ul class="nvlinks">
-                <li><a href="https://reka-ui.com/docs/overview/introduction" target="_blank" rel="noopener"><b>介绍</b><span>它解决什么问题</span></a></li>
-                <li><a href="https://reka-ui.com/docs/overview/installation" target="_blank" rel="noopener"><b>安装</b><span>装好就能用</span></a></li>
-                <li><a href="https://reka-ui.com/docs/overview/accessibility" target="_blank" rel="noopener"><b>无障碍</b><span>键盘和读屏怎么处理</span></a></li>
+                <li><a href="#button"><b>按钮</b><span>按住再松手，冒出一团云</span></a></li>
+                <li><a href="#switch"><b>开关</b><span>拖动圆点，切换两种状态</span></a></li>
+                <li><a href="#checkbox"><b>复选框</b><span>一次全选，也可以单独勾选</span></a></li>
               </ul>
             </div>
           </li>
-          <li><button type="button" class="nvtrig" id="nvt2" aria-expanded="false" aria-controls="nv2">组件 <span aria-hidden="true">▾</span></button>
+          <li><button type="button" class="nvtrig" id="nvt2" aria-expanded="false" aria-controls="nv2">更多 <span aria-hidden="true">▾</span></button>
             <div class="nvpanel wide" id="nv2" hidden>
               <ul class="nvgrid">
-                <li><a href="https://reka-ui.com/docs/components/popover" target="_blank" rel="noopener"><b>弹出面板</b><span>点一下，旁边鼓出一块</span></a></li>
-                <li><a href="https://reka-ui.com/docs/components/dialog" target="_blank" rel="noopener"><b>对话框</b><span>挡在页面前面的一块</span></a></li>
-                <li><a href="https://reka-ui.com/docs/components/progress" target="_blank" rel="noopener"><b>进度条</b><span>告诉人还要等多久</span></a></li>
-                <li><a href="https://reka-ui.com/docs/components/slider" target="_blank" rel="noopener"><b>滑块</b><span>拖着选一个数</span></a></li>
+                <li><a href="#popover"><b>弹出面板</b><span>点开查看尺寸</span></a></li>
+                <li><a href="#dialog"><b>对话框</b><span>打开编辑窗口</span></a></li>
+                <li><a href="#progress"><b>进度条</b><span>查看上传进度</span></a></li>
+                <li><a href="#slider"><b>滑块</b><span>拖动调节音量</span></a></li>
               </ul>
             </div>
           </li>
-          <li><a class="nvtrig" href="https://github.com/unovue/reka-ui" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a class="nvtrig" href="#hover-card">悬浮卡片</a></li>
         </ul>
       </nav>
       <p class="tip">停在上面，下面那块 q 弹鼓出来；换一项时整块变形成新的大小，字跟着卡片走；底下一颗小点在两项之间流</p>
@@ -1755,7 +1756,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outli
   </section>
 
   <ul class="notes">
-    <li>灵感来自 <a href="https://goop.timmcmasters.work" target="_blank" rel="noopener" style="color:inherit">goopUI</a>（Tim McMasters）：组件上叠一层有物理的材料、划过会溅、面板 q 弹展开，这些思路是跟他学的。这里的物理和画法代码是我们自己写的，材料换成了云。组件的结构、尺寸和示例文字参考 <a href="https://reka-ui.com" target="_blank" rel="noopener" style="color:inherit">Reka UI</a>。</li>
     <li>v14：手风琴展开时那根线不再闪（画布变高会被清空，现在改完尺寸当场补画）；加了"灰底白云"配色，页面最上面一键换；手机上长按不会再选中文字。</li>
     <li>v13 加了范围滑块、验证码输入、日历、右键菜单、标签页、分隔条。烟碰到画布边以前会先缩没，不会被切成直线；"烟雾"也管组件里面：化开的雾团大小、散开的范围、条上水珠能鼓多大；横条上的水珠跟着速度变大、拉长，快了身后再拖一颗小的；条和水珠之间带了一圈软边，靠近时像水一样连起来。</li>
     <li>v12 加了切换组、数字输入、标签输入、下拉菜单、对话框（另有一个收着弹的警告版）、手风琴、分页、步骤条。单选组不再追鼠标、不被划过搅动；通知改成原地 q 弹着鼓出来；滑块已选那段上多了几颗跟着晃的小水珠。</li>
@@ -5632,19 +5632,39 @@ function makeCheckbox(el) {
   });
 })();
 
-/* ================= 悬浮卡片：鼠标在链接上停一会儿（或者键盘聚焦），卡片从链接下面 q 弹鼓出来；移开一会儿，化成小云散掉 ================= */
+/* ================= 悬浮卡片：悬停或聚焦名字时预览，点击可留住名片，再点收起 ================= */
 (() => {
   const wrap = $('#hovWrap'), link = $('#hovLink'), card = $('#hovCard'), cv = setup(wrap.querySelector('.hovfx')), M = makeSmoke();
   const center = () => { const r = link.getBoundingClientRect(), c = cv.cv.getBoundingClientRect(); return [r.left - c.left + r.width / 2, r.bottom - c.top + 12 + 71]; };
   const bl = makeBloom({ w: 270, h: 142, r: 16, n: 120, M, el: card, center, base: '' });
-  let openT = 0, closeT = 0;
-  const later = (fn, ms) => setTimeout(fn, reduced ? 0 : ms);
-  const wantOpen = () => { clearTimeout(closeT); if (!bl.open) { clearTimeout(openT); openT = later(() => bl.show(), 450); } };
-  const wantClose = () => { clearTimeout(openT); clearTimeout(closeT); closeT = later(() => bl.hide(), 260); };
-  link.addEventListener('pointerenter', wantOpen); link.addEventListener('pointerleave', wantClose);
-  link.addEventListener('focus', wantOpen); link.addEventListener('blur', wantClose);
-  card.addEventListener('pointerenter', () => clearTimeout(closeT)); card.addEventListener('pointerleave', wantClose);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && bl.open) { clearTimeout(openT); bl.hide(); } });
+  const hint = card.querySelector('.hvstat'), prompt = hint.textContent;
+  let openT = 0, closeT = 0, pinned = false;
+  function cancel() { clearTimeout(openT); clearTimeout(closeT); }
+  function pin(on) {
+    cancel();
+    pinned = on;
+    link.setAttribute('aria-pressed', String(on));
+    hint.textContent = on ? '再点一次名字，收起名片' : prompt;
+    if (on) bl.show(); else bl.hide();
+  }
+  function wantOpen(e) {
+    if (e.pointerType === 'touch') return;
+    cancel();
+    if (!bl.open) openT = setTimeout(bl.show, reduced ? 0 : 450);
+  }
+  function wantClose() {
+    cancel();
+    if (!pinned && !link.matches(':focus-visible')) closeT = setTimeout(bl.hide, reduced ? 0 : 260);
+  }
+  link.addEventListener('pointerenter', wantOpen);
+  link.addEventListener('pointerleave', wantClose);
+  link.addEventListener('focus', wantOpen);
+  link.addEventListener('blur', () => pin(false));
+  link.addEventListener('click', () => pin(!pinned));
+  card.addEventListener('pointerenter', cancel);
+  card.addEventListener('pointerleave', wantClose);
+  document.addEventListener('pointerdown', e => { if (!wrap.contains(e.target)) pin(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') pin(false); });
   comps.push({
     step(dt) { bl.step(dt); smokeStep(M, dt); },
     draw() { if (!clear(cv)) return; smokeDraw(M, cv.ctx, cv.k); bl.draw(cv.ctx, cv.k); },
@@ -5830,7 +5850,8 @@ function makeCheckbox(el) {
     clearTimeout(closeT); clearTimeout(openT);
     if (i === cur) return;
     if (cur >= 0) { panels[cur].hidden = true; trigs[cur].setAttribute('aria-expanded', 'false'); }
-    cur = i; panels[i].hidden = false; trigs[i].setAttribute('aria-expanded', 'true'); panels[i].style.transform = 'none';
+    cur = i; panels[i].hidden = false; trigs[i].setAttribute('aria-expanded', 'true');
+    panels[i].style.transform = 'none'; panels[i].style.pointerEvents = 'none';
     const [l, t, r, b] = rectOf(panels[i]); cardAim(K, l, t, r, b); cardShow(K);
     const [tl, , tr, tb] = rectOf(trigs[i]); dropTo(D, (tl + tr) / 2, tb + 9, D.s.x < .05); D.s.t = 1;
   }
@@ -5840,18 +5861,73 @@ function makeCheckbox(el) {
     const i = cur; panels[i].hidden = true; trigs[i].setAttribute('aria-expanded', 'false'); cur = -1;
     cardHide(K); D.s.t = 0; if (refocus) trigs[i].focus();
   }
+  // 文档预览跳到当前宿主的组件页，保留首页路径和查询参数。
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  let home;
+  if (parent !== window) {
+    try { home = parent.location.href; }
+    catch { /* 本地文件的父子页可能被视为不同源。 */ }
+  }
+  if (!home && location.pathname.endsWith('/c/navigation-menu.html')) home = new URL('../index.html', location.href);
+  if (!home && location.pathname.endsWith('/showcase.html')) home = new URL('index.html', location.href);
+  if (home) {
+    for (const link of links) {
+      link.href = new URL(link.hash, home);
+      link.target = '_parent';
+    }
+  } else {
+    // 单独复制成一个文件时，保留本页选择和前进、后退。
+    const current = document.createElement('output');
+    current.className = 'nvcurrent';
+    nav.append(current);
+    const sync = () => {
+      const active = links.find(a => a.hash === location.hash);
+      for (const a of links) {
+        if (a === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      }
+      current.textContent = active ? '当前组件 · ' + (active.querySelector('b') || active).textContent : '';
+    };
+    addEventListener('hashchange', sync);
+    sync();
+  }
+  for (const link of links) link.addEventListener('click', () => close(!!link.closest('.nvpanel')));
   trigs.forEach((t, i) => {
-    t.addEventListener('pointerenter', () => { clearTimeout(closeT); if (cur >= 0) open(i); else { clearTimeout(openT); openT = setTimeout(() => open(i), reduced ? 0 : 140); } });
+    t.addEventListener('pointerenter', e => { if (e.pointerType === 'touch') return; clearTimeout(closeT); if (cur >= 0) open(i); else { clearTimeout(openT); openT = setTimeout(() => open(i), reduced ? 0 : 140); } });
     t.addEventListener('click', () => (cur === i ? close(false) : open(i)));
   });
-  nav.addEventListener('pointerleave', () => { clearTimeout(openT); clearTimeout(closeT); closeT = setTimeout(() => close(false), 240); });
+  nav.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'touch') return;
+    clearTimeout(openT); clearTimeout(closeT);
+    if (!nav.querySelector(':focus-visible')) closeT = setTimeout(() => close(false), 240);
+  });
   nav.addEventListener('pointerenter', () => clearTimeout(closeT));
-  nav.addEventListener('keydown', e => { if (e.key === 'Escape' && cur >= 0) { e.preventDefault(); close(true); } });
-  nav.addEventListener('focusout', e => { if (cur >= 0 && !nav.contains(e.relatedTarget)) close(false); });
+  document.addEventListener('pointerdown', e => { if (!nav.contains(e.target)) close(false); });
+  nav.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { close(true); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const i = trigs.indexOf(e.target);
+    if (i >= 0) open(i);
+    if (cur < 0 || (i < 0 && !panels[cur].contains(e.target))) return;
+    e.preventDefault();
+    const items = [...panels[cur].querySelectorAll('a')], n = items.length;
+    const from = items.indexOf(e.target), next = e.key === 'ArrowDown' ? from + 1 : (from < 0 ? n : from) - 1;
+    items[(next + n) % n].focus({ preventScroll: true });
+  });
+  window.addEventListener('resize', () => {
+    if (cur < 0) return;
+    panels[cur].style.transform = 'none';
+    cardAim(K, ...rectOf(panels[cur]));
+  });
+  // WebKit 在菜单内按下链接也可能发出 relatedTarget 为空的失焦，等点击完成。
+  nav.addEventListener('focusout', e => { if (cur >= 0 && !nav.contains(e.relatedTarget) && !nav.matches(':active')) close(false); });
   comps.push({
     step(dt) {
       cardStep(K, dt); dropStep(D, dt);
-      if (cur >= 0) { cardRide(K, panels[cur]); const c = cv.cv.getBoundingClientRect(), r = trigs[cur].getBoundingClientRect(); slabAim(T, r.left - c.left, r.right - c.left); T.y = r.top - c.top + r.height / 2; T.c.t = 1; } else { if (T.c.t === 1 && T.c.x > .3) slabPuff(M, Math.min(T.a.x, T.b.x), Math.max(T.a.x, T.b.x), T.y, 32); T.c.t = 0; }
+      if (cur >= 0) {
+        cardRide(K, panels[cur]);
+        panels[cur].style.pointerEvents = +panels[cur].style.opacity < .5 ? 'none' : '';
+        const c = cv.cv.getBoundingClientRect(), r = trigs[cur].getBoundingClientRect(); slabAim(T, r.left - c.left, r.right - c.left); T.y = r.top - c.top + r.height / 2; T.c.t = 1;
+      } else { if (T.c.t === 1 && T.c.x > .3) slabPuff(M, Math.min(T.a.x, T.b.x), Math.max(T.a.x, T.b.x), T.y, 32); T.c.t = 0; }
       slabStep(T, dt); if (T.dir && T.y) { const tr = T.dir > 0 ? T.a : T.b; trailPuffs(M, dt, tr.x, T.y, tr.v, 0, .6); }
       smokeStep(M, dt);
     },

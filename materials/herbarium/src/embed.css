@@ -1,0 +1,50 @@
+:host{display:block;min-width:0;font:15px var(--sans)}
+.embedded.book{min-height:0;min-width:0;background:none}
+.embedded .scene{padding:0;min-height:0}
+.embedded .specimen{border:none}
+.embedded.compact .example{zoom:.8}
+.embedded .example{--magnify:var(--plant-scale,1)}
+.embedded .scene{overflow:visible}
+.embedded .example.visual-scale{--magnify:var(--plant-scale,1)}
+
+
+:host(.local-theme) .embedded{background:var(--paper);border-radius:12px;padding:12px 0;transition:background .46s var(--ease)}
+/* During playback a dialog stays inside its own sample. No top layer,
+   backdrop, focus trap or keyboard on a neighbouring preview. */
+.rehearsal .h-mwindow,.rehearsal .h-menu,.rehearsal .h-moutbox,.rehearsal .i-command{width:100%;display:grid;justify-items:center}
+.rehearsal .h-mpopup,.rehearsal .h-mstack,.rehearsal .i-dialog,.rehearsal .h-mmodal{position:relative;inset:auto;max-width:100%;zoom:1;margin:0 auto}
+.rehearsal .h-mpopup:not([hidden]){margin-top:6px}
+.rehearsal .h-mmodal{height:auto;padding:6px 0 0}
+.rehearsal .h-mmodal:before{display:none}
+.rehearsal .h-mstack{width:100%}
+.rehearsal .h-mstack:empty{display:none}
+.rehearsal .i-dialog{margin-top:9px;width:100%}
+.rehearsal .sl-lookup .sl-options,.rehearsal .g-wind .g-air,.rehearsal .h-b-suggest .h-b-list{position:relative;inset:auto}
+.rehearsal .es-alert{position:absolute;max-width:100%;box-shadow:0 4px 22px #0002}
+.rehearsal .es-paper{padding:14px}
+.rehearsal .es-note .es-actions button::after{content:none}
+
+/* The drawer slides within its own preview, not below an empty dialog. */
+.rehearsal .h-mwindow{height:287px;align-content:center;isolation:isolate}
+.rehearsal .h-mwindow .h-mmodal{position:absolute;inset:0;height:100%;z-index:1;padding:0;overflow:hidden;border-radius:12px;align-items:center}
+.rehearsal .h-mwindow .h-mmodal:before{display:block;background:#0e141b38}
+.rehearsal .h-mwindow .h-mleaflet{box-shadow:0 2px 18px #151a211f}
+.rehearsal .h-mdrawer .h-mleaflet{height:100%;width:100%;padding:0 14px}
+.rehearsal .h-mgrip{height:72px;gap:8px;font-size:18px;white-space:nowrap}
+.rehearsal .h-mgrip canvas{width:68px!important}
+.rehearsal .h-mexcerpt{min-height:0}
+.rehearsal .h-mdays{margin-top:4px;grid-template-columns:repeat(3,1fr)}
+.rehearsal .h-mdays button{justify-content:center;gap:3px;padding:0}
+.rehearsal .h-mrename{padding:10px 14px}
+.rehearsal .h-mrename input{margin-block:10px}
+@container(max-width:130px){
+ .embedded .aca-4 .aca-touch,.embedded .g-work[data-work^="14"] .g-action{flex-direction:column;gap:2px}
+ .embedded .g-work[data-work^="14"] .g-action canvas{max-width:100%}
+}
+
+@container(max-width:185px){
+ .embedded .g-work[data-work^="05"] .g-action{flex-direction:column;gap:0}
+ .embedded .g-work[data-work^="05"] .g-action canvas{max-width:92%}
+ .embedded .rail .status,.embedded .g-work[data-work^="05"] .g-layer{font-size:17px}
+ .embedded .moon .caption,.embedded .camellia .caption{font-size:19px}
+}

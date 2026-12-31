@@ -2,13 +2,21 @@
   "name": "toskaui",
   "license": "MIT",
   "private": true,
-  "description": "toskaUI：一套会动的 UI 组件，第一种材质是“烟云”（实心云）",
+  "description": "toskaUI：烟云与百草集，两套可交互的动效组件",
   "scripts": {
+    "start": "python3 -m http.server 54070 --bind 127.0.0.1 --directory docs",
     "build": "python3 tools/build.py",
-    "check": "node tools/check.js",
-    "preview": "python3 tools/preview/grid.py && node tools/preview/record.js && bash tools/preview/make-gifs.sh"
+    "check": "node tools/check.js && npm run check:collections",
+    "check:collections": "node tools/check-joints.mjs && node tools/check-collections.js all && node tools/check-collections.js wk",
+    "preview:plants": "node tools/preview/herbarium.js",
+    "preview": "python3 tools/preview/grid.py && node tools/preview/record.js && bash tools/preview/make-gifs.sh && npm run preview:plants"
   },
   "devDependencies": {
-    "playwright": "1.55.1"
+    "@vue/compiler-sfc": "3.5.48",
+    "esbuild": "0.25.12",
+    "playwright": "1.55.1",
+    "reka-ui": "2.13.1",
+    "three": "0.180.0",
+    "vue": "3.5.48"
   }
 }

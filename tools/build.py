@@ -4,10 +4,11 @@
 #   docs/c/<id>.html         —— 单个组件的独立页：一个文件就能跑，也就是“复制代码”复制出去的东西
 #   docs/catalog.json        —— 目录（照 Reka 的分组）＋每个组件的 prompt
 # 用法：python3 tools/build.py
-import json, os, re, sys, html
+import json, os, re, sys, html, subprocess, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # 仓库根目录
 SRC = os.path.join(ROOT, 'materials', 'cloud', 'src')                   # 烟云材质的源码
 SITE = os.path.join(ROOT, 'docs')                                       # 生成的网站（GitHub Pages 从这里发布）
+subprocess.run(['node','materials/herbarium/build.mjs'],cwd=ROOT,check=True)
 VER = sys.argv[1] if len(sys.argv) > 1 else 'v26'
 os.makedirs(SITE + '/c', exist_ok=True)
 R = lambda p: open(f'{SRC}/{p}', encoding='utf-8').read()
@@ -123,14 +124,17 @@ for g in cat['groups']:
         for v in e.get('variants', []):
             v['label'] = v.get('label') or caps[v['id']]
             v['tip'] = tips[v['id']]
-            v['prompt'] = (f'帮我做一个「{v["label"]}」组件，结构、键盘操作和读屏照 Reka UI 的 {e["reka"]} 来（用我项目里的框架；没有框架就用原生 HTML + Canvas + JS）。\n\n'
+            v['prompt'] = (f'帮我做一个「{v["label"]}」组件，支持 {e["reka"]} 的键盘操作和读屏语义（用我项目里的框架；没有框架就用原生 HTML + Canvas + JS）。\n\n'
                            f'{RULES}\n\n这个组件的交互：{tips[v["id"]] or "点开时 q 弹着鼓出来，边上冒一圈小云；点外面或按 Esc，化成小云散掉。"}\n\n'
-                           f'参考：toskaUI 的“烟云”材质（灵感来自 goopUI，结构参考 Reka UI）。')
+                           f'请沿用 toskaUI 的烟云材质，确保动画中途仍可操作。')
 json.dump(cat, open(f'{SITE}/catalog.json', 'w', encoding='utf-8'), ensure_ascii=False)
 print('built', VER, 'showcase', len(show), 'bytes;', len(meta), 'solo pages')
 
 # ---------------- 文档站首页 ----------------
 docs = R('docs.html').replace('/*CATALOG*/null', json.dumps(cat, ensure_ascii=False).replace('</', '<\\/'))
+with open(f'{SITE}/herbarium/catalog.json',encoding='utf-8') as data:
+    docs=docs.replace('/*HERBS*/null', data.read().replace('</','<\\/'))
+shutil.copyfile(os.path.join(ROOT,'materials','collections.css'),os.path.join(SITE,'collections.css'))
 # 文档站自己的控件（分段选择、日夜开关、换日夜的水流）跟组件用同一套引擎
 docs = docs.replace('<!--ENGINE-->', '<script>\n' + pre + R('docs.kit.js') + '\n' + post + '</script>')
 # 网站首页：docs.html 本身不带 <!doctype> 和 <head>（在 claude.ai 上发布时会自动包一层），放到 GitHub Pages 要自己包上

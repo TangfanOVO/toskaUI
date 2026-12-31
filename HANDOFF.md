@@ -2,22 +2,9 @@
 
 给接手的人（或 Codex）看的。仓库名 `toskaUI`，作者 幡幡（Toska），GitHub [@TangfanOVO](https://github.com/TangfanOVO)。
 
-## 第一次上传到 GitHub
+## 两套材质
 
-1. 在 GitHub 上新建仓库，名字 `toskaUI`，公开，**不要**勾选自动生成 README。
-2. 在这个文件夹里：
-
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "toskaUI：烟云材质，61 个组件"
-   git remote add origin https://github.com/TangfanOVO/toskaUI.git
-   git push -u origin main
-   ```
-
-3. 打开网站：仓库 Settings → Pages → Source 选 “Deploy from a branch”，Branch 选 `main`，文件夹选 `/docs`，保存。几分钟后网站在 <https://tangfanovo.github.io/toskaUI/>。README 里的“在线看全部组件”已经指向这个地址。
-
-不想用命令行：也可以用 GitHub Desktop 把这个文件夹拖进去，点 Publish repository，再照第 3 步打开网站。
+仓库的文档站由 `tools/build.py` 构建。原烟云首页使用 `#all`，旧的组件地址保持不变。`#herbarium` 是百草集，单件地址如 `#herbarium/05b`。两套共用导航、搜索、页内目录和昼夜设置。对外入口只保留本仓库。发布目录为 `docs/`，不包含开发用批注和截图记录。
 
 ## 目录
 
@@ -26,8 +13,19 @@ README.md              仓库首页（最上面是预览大图）
 HANDOFF.md             这份说明
 docs/                  生成好的网站，GitHub Pages 从这里发布；别手改，改源码后重新生成
   index.html           文档站
+  collections.*        双材质站点交互和样式
+  herbarium/           花草运行库、目录和备用帧
   showcase.html        全部组件放一页的展示页
   c/<id>.html          每个组件一个独立文件，也就是网站上“复制代码”拿到的东西
+materials/collections.js、collections.css  共用菜单与百草集的目录、检索、详情、下载
+materials/herbarium/   百草集源码和构建
+  src/library.js       独立组件挂载、卸载和配置
+  src/player.js        自动播放与同步对照，使用独立状态，滚出视口暂停
+  src/demo-*.js        每个编号的演示动作，构建时校验覆盖范围
+  src/Bough.vue        顶部花枝和依次开花
+  src/directory.js     用途分组与关键词
+  src/g/list.js        合并各组组件与异稿
+  build.mjs            编译 Vue 和 Three.js，83 的静态花像与备用帧各自按需载入
 materials/cloud/src/   烟云材质的源码
   core.css             配色变量（白天、夜里、灰底白云）和公用样式
   core.pre.js          物理和画法：弹簧、烟、雾、软体、阈值滤镜、流动的块、水滴……
@@ -49,18 +47,24 @@ preview/*.gif          README 用的预览图
 
 ```bash
 python3 tools/build.py                 # 改了源码以后，重新生成 docs/
-npm install && npx playwright install chromium
-node tools/check.js                    # 全部检查，没问题会打印“全部 77 页都没问题”
+npm ci && npx playwright install chromium webkit
+node tools/check.js                    # 检查烟云的 77 个独立页面
+npm run check:collections              # 百草集枝叶接点、菜单打断、抽屉同步、头像和整站回归
+node tools/preview/portraits.js         # 改过 83 的昙花、月季或光照后，先重拍花像再构建
 npm run preview                        # 重录全部预览 GIF（要装 ffmpeg），大约十分钟
 ```
 
-## 加一个组件或样式
+## 给百草集加组件
+
+在对应分组注册可挂载的组件，给主编号补上 `src/directory.js` 的用途。异稿用原编号加字母，按主编号归组。构建会检查是否有重复编号和遗漏分组。站点、独立下载和嵌入组件共用同一份模型源码。文件投放只用文件名和大小做预览。
+
+## 给烟云加一个组件或样式
 
 1. 在 `materials/cloud/src/comps/` 加 `<id>.html`、`<id>.css`、`<id>.js`。
 2. `meta.json` 加一条（id、名字、分组、tip），`catalog.json` 里对应的 Reka 组件下面加一个样式（id、label、h、sc、isNew），`demos.json` 加演示脚本。
 3. `python3 tools/build.py`，再 `node tools/check.js`。
 
-## 这套材质的规则（新组件照这个做）
+## 烟云材质的规则（新组件照这个做）
 
 - 组件旁边铺一块 canvas 画特效，canvas 加阈值滤镜（`#solid`）：软的烟团过了阈值就是同色、硬边、不透明的实心。
 - 烟和组件是同一种材料：贴着组件冒出来时连在一起；消失是缩没，不是变淡。
@@ -72,10 +76,6 @@ npm run preview                        # 重录全部预览 GIF（要装 ffmpeg�
 - 压在实心上的字要反色；DOM 上的细线不能盖在实心线上（会显得空心）。
 - 示例里的名字：中文 幡幡，英文 Toska（@toska）。
 
-## 以后加新材质
+## 参考和许可
 
-复制 `materials/cloud` 成 `materials/<新名字>`，改 `core.css` 的变量和 `core.pre.js` 里的画法；组件的结构、键盘、读屏、演示脚本都可以照搬。`tools/build.py` 现在只认 `materials/cloud`，加第二种材质时，把它改成按材质分别生成到 `docs/<材质>/`，文档站顶上加一个切换材质的开关。
-
-## 给 Codex 的一句话
-
-> 这是 toskaUI 的完整仓库，照 HANDOFF.md 的“第一次上传到 GitHub”推到 TangfanOVO/toskaUI，并打开 GitHub Pages（main 分支的 /docs）。推之前跑一遍 `python3 tools/build.py` 和 `node tools/check.js`，确认全部通过。
+烟云的组件结构、键盘操作和示例文字参考 [Reka UI](https://reka-ui.com)，材质和动法的灵感来自 Tim McMasters 的 [goopUI](https://goop.timmcmasters.work)。百草集使用 Vue、Reka UI 和 Three.js，相关许可随运行库与独立 HTML 保留。

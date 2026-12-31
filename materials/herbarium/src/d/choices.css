@@ -1,0 +1,48 @@
+.dn{font:15px/1.42 var(--sans);position:relative;font-variant-numeric:tabular-nums;letter-spacing:.02em;text-align:left}
+.dn label{display:flex;align-items:center;position:relative;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;color:var(--dim)}
+.dn input{appearance:none;opacity:0;margin:0;position:absolute;inset:0;height:100%;width:100%;z-index:3;cursor:pointer}
+.dn small{font-size:13px;color:var(--dim);letter-spacing:.02em}
+.dn-plant{pointer-events:none;display:block;z-index:2}
+.dn .on,.dn .mixed{color:var(--ink);font-weight:560}
+.dc-check label:has(input:focus-visible) .dc-square{outline:1.5px solid var(--accent);outline-offset:4px}
+.dn label:active{color:var(--ink)}
+@media(hover:hover){.dn label:hover,.dc-faq button:hover{color:var(--ink)}}
+/* A shared side stalk never changes the position of a row's centre. */
+.dc-radio{width:min(180px,100%);--gutter:9px}
+.dc-radio .dn-plant{width:64px;height:138px;position:absolute;left:calc(var(--gutter) - 25px);top:0}
+.dc-radio label{height:46px;gap:14px;padding-left:var(--gutter)}
+.dc-radio small{margin-left:auto;font-weight:400}
+.dc-radio label.on small{color:inherit}
+.dc-radio .dc-hoya{height:42px;width:30px;flex:none}
+.dc-faq button:focus-visible{outline:none}
+.dc-faq button:focus-visible:not([data-jt-touch])>span,.dc-radio input:focus-visible~.dc-period{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:6px;text-decoration-thickness:1.5px}
+.dc-radio .dc-tick{flex:none;margin-left:-7px;width:15px;height:15px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset calc(.27s * var(--duration)) var(--ease),opacity calc(.13s * var(--duration))}
+.dc-radio .on .dc-tick{stroke-dashoffset:0;opacity:1}
+.garden .dc-radio{width:min(212px,100%);--gutter:39px}
+.dc-check{width:min(242px,100%);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:42px 53px 53px}
+.dc-check .dn-plant{position:absolute;width:106px;height:106px;left:50%;top:42px;translate:-50% 0}
+.dc-check label{gap:9px}
+.dc-check .dc-master{grid-column:1/3}
+.dc-master small{font-weight:400;margin-left:auto}
+.dc-check .dc-right{flex-direction:row-reverse}
+.dc-check .dc-square{height:17px;width:17px;flex:none;display:grid;place-items:center;border:1.4px solid var(--small);border-radius:4px;transition:background-color calc(.2s * var(--duration)),border-color .24s}
+.dc-check :is(.on,.mixed) .dc-square{background:var(--ink);border-color:var(--ink)}
+.dc-check :active .dc-square{scale:.91}
+.dc-square svg{fill:none;stroke:var(--bg);stroke-width:2.1px;stroke-linecap:round;stroke-linejoin:round;width:16px;height:16px;position:absolute;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset calc(.29s * var(--duration)) var(--ease),opacity .13s}
+.dc-check :is(.on,.mixed) svg{stroke-dashoffset:0;opacity:1}
+.dc-faq{width:min(258px,100%)}
+.dc-faq h3{margin:0;font:inherit}
+.dc-faq>div+div{border-top:1px solid var(--line)}
+.dc-faq button{width:100%;min-height:46px;justify-content:flex-start;color:var(--dim);text-align:left}
+.dc-faq .dn-plant{width:72px;height:46px;flex:none;margin-left:-12px}
+.dc-faq button>span{padding:6px 0}
+.dc-faq .dc-shown button{color:var(--ink);font-weight:560}
+.dc-chevron{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;margin-left:auto;transition:rotate calc(.32s * var(--duration)) var(--ease)}
+.dc-shown .dc-chevron{rotate:90deg}
+.dn-answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows calc(.41s * var(--duration)) cubic-bezier(.26,.71,.33,1),opacity calc(.28s * var(--duration))}
+.dc-shown .dn-answer{grid-template-rows:1fr;opacity:1}
+.dn-answer>div{min-height:0;overflow:hidden}
+.dn-answer p{font:14px/1.55 var(--sans);color:var(--dim);padding:0 5px 12px 60px;letter-spacing:normal;text-wrap:pretty;transform-origin:0 0;clip-path:ellipse(0 0 at 0 0);transition:clip-path calc(.44s * var(--duration)) var(--ease)}
+.dc-shown .dn-answer p{clip-path:ellipse(150% 170% at 0 0)}
+.book.mono .dn canvas[data-mode=software]{filter:none}
+@media(forced-colors:active){.dc-check input,.dc-radio input{appearance:auto;opacity:1;position:static;width:20px;height:20px}.dc-square,.dc-hoya,.dn-plant{visibility:hidden;width:0!important;height:0!important}}
