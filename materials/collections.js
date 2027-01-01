@@ -24,19 +24,44 @@ window.createCollection = function createCollection({groups,items}, {buildToc,st
   let current, engine, loaded, cleanupCover, observer, renderId=0
   let lastCard
   const mounted=new Map()
-  const link = x=>`<a href="${path(x.n)}" data-n="${x.n}"><span>${x.title}</span><small>${x.n}</small></a>`
-  side.innerHTML=`<a class="ov" href="#herbarium">全部组件</a>`+
-    sections.map(g=>`<details class="plant-index"><summary>${g.label}</summary>${g.rows.filter(x=>x.n===x.root).map(link).join('')}</details>`).join('')
-  const small=matchMedia('(max-width: 860px)')
-  function foldIndex(){
-    for(const group of side.querySelectorAll('details'))group.open=!small.matches || !!group.querySelector('[aria-current]')
+  // Match the smoke catalogue's lookup categories without changing the
+  // seven playback programmes, which group related gestures together.
+  const index=[
+    ['动作 · Action',[1,2,15,76]],
+    ['表单 · Form',[70,59,43,72,99,100,84,64,101,66,58,21,35,6,5,85,65]],
+    ['颜色 · Color',[22,87,88,89,104,105]],
+    ['日期 · Dates',[32,90,91,93,94,92,74,86,95,96,97,98]],
+    ['通用 · General',[3,50,60,9,69,81,77,25,78,75,26,68,83,102,109]],
+    ['编辑 · Editing',[53,10,11,12,13,14,16,36,44,73,108]],
+    ['选择与调节 · Controls',[4,18,7,62,17,24,19,20,23]],
+    ['卡片 · Cards',[27,28,29,30,31,33,34,42,56,61,63]],
+    ['反馈 · Feedback',[37,38,39,40,41,45,46,52,55,82]],
+    ['导航 · Navigation',[8,47,48,49,51,54,57,67,71,79,80,103,106,107]]
+  ]
+  const titles=new Set(names.map(x=>x.title).filter((t,i,all)=>all.indexOf(t)!==i))
+  const link = n => {
+    const x=byNumber.get(numbered(String(n)))
+    const plant=titles.has(x.title)?`<small>${x.plant}</small>`:''
+    return `<a href="${path(x.n)}" data-n="${x.n}">${x.title}${plant}</a>`
   }
-  small.addEventListener('change',foldIndex)
-  side.addEventListener('toggle',event=>{
-    const group=event.target
-    if(!small.matches||!group.open)return
-    for(const other of side.querySelectorAll('details[open]'))if(other!==group)other.open=false
-  },true)
+  const small=matchMedia('(max-width: 860px)')
+  // Like 烟云, keep one flat list. Only the outer directory folds on mobile.
+  side.innerHTML='<a class="ov" href="#herbarium">全部组件</a>'+index.map(([title,ids])=>
+    `<h2>${title}</h2>${ids.map(link).join('')}`
+  ).join('')
+  function revealCurrent(){
+    const active=side.querySelector('[aria-current]')
+    const rail=small.matches?side:$('#sidewrap')
+    if(!active||side.hidden||!$('#sidewrap').open)return
+    const y=active.getBoundingClientRect().top-rail.getBoundingClientRect().top
+    if(y<0||y+active.offsetHeight>rail.clientHeight)rail.scrollTop+=y-rail.clientHeight*.36
+  }
+  function selectIndex(active){
+    side.querySelector('[aria-current]')?.removeAttribute('aria-current')
+    active.setAttribute('aria-current','page')
+    if(!small.matches)requestAnimationFrame(revealCurrent)
+  }
+  $('#sidewrap').addEventListener('toggle',revealCurrent)
 
   const controls = (single=false) => `<div class="plant-options">${single?'<div class="plant-knobs">':''}${modes.map(([key,title,...labels])=>
     `<div role="group" aria-label="${title}" data-choices="${key}">${labels.map((label,value)=>{
@@ -100,11 +125,12 @@ window.createCollection = function createCollection({groups,items}, {buildToc,st
         <div class="plant-cards">${g.rows.map(card).join('')}</div></section>`).join('')}`
   }
   function detail(x){
+    const [category]=index.find(([,ids])=>ids.includes(Number(x.root)))
     const family=items.filter(y=>y.root===x.root)
     const alternatives=family.map(y=>`<a href="${path(y.n)}" ${x===y?'aria-current="page"':''}>${y.n}　${y.plant}</a>`).join('')
     const i=items.indexOf(x)
     return `<div class="plant-detail">
-      <a class="eyebrow" href="#herbarium">全部组件</a>　/　${groups[x.group]}
+      <a class="eyebrow" href="#herbarium">全部组件</a>　/　${category}
       <div class="head"><h1>${x.title}</h1><span>${x.n}　${x.plant}</span></div>
       <p class="lede">${x.note}</p>
       <section id="plant-demo">
@@ -219,15 +245,8 @@ window.createCollection = function createCollection({groups,items}, {buildToc,st
     const title=x?x.title+' · '+x.plant:'百草集'
     document.title=title+' · toskaUI'
     $('#sumCur').textContent=x?x.title:'全部组件'
-    side.querySelector('[aria-current]')?.removeAttribute('aria-current')
     const active=side.querySelector(x?'[data-n="'+x.root+'"]':'.ov')
-    active.setAttribute('aria-current','page')
-    foldIndex()
-    if(x) active.closest('details').open=true
-    const rail=$('#sidewrap')
-    if(rail.open && (active.offsetTop<rail.scrollTop||active.offsetTop>rail.scrollTop+rail.clientHeight-48)){
-      rail.scrollTop=Math.max(0,active.offsetTop-rail.clientHeight*.36)
-    }
+    selectIndex(active)
     host.innerHTML=(x?detail(x):overview())
     refreshCode()
     buildToc(x?[{id:'plant-demo',label:'预览'},{id:'plant-install',label:'怎么用'}]:sections)

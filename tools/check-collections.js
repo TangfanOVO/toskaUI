@@ -28,10 +28,35 @@ async function check(){
     assert.equal(await q('a[href^="http"]').count(),1)
     assert.equal(await q('.github').getAttribute('href'),'https://github.com/TangfanOVO/toskaUI')
     assert(!requests.some(s=>s.includes('/herbarium/')))
+    // Compare actual rows through the first form entry, including the space
+    // between groups. Matching heading styles alone misses a longer first group.
+    const sidebar=selector=>q(selector).evaluate(nav=>{
+      const end=nav.querySelector('h2:nth-of-type(2) + a')
+      const rows=[]
+      for(const el of nav.children){
+        const {top,left,height}=el.getBoundingClientRect(),s=getComputedStyle(el)
+        rows.push([el.tagName,top,left,height,s.color,s.fontSize,s.fontWeight,s.letterSpacing])
+        if(el===end)break
+      }
+      return rows
+    })
+    if(mobile)await q('#sidewrap > summary').click()
+    const smoke=await sidebar('#side')
+    assert(smoke.every(row=>row[3]>0))
+    if(mobile)await q('#sidewrap > summary').click()
     await q('#plantTab').click()
     await q('#cover canvas[data-ready]').waitFor()
     assert.equal(await q('.plant-card').count(),136)
-    assert.equal(await q('#plantSide [data-n]').count(),109)
+    const links=await q('#plantSide [data-n]').evaluateAll(list=>list.map(x=>x.dataset.n))
+    assert.equal(links.length,109)
+    assert.equal(new Set(links).size,109)
+    assert.equal(await q('#plantSide details, #plantSide summary').count(),0)
+    const labels=await q('#plantSide > h2').allTextContents()
+    assert.deepEqual(labels.slice(0,5),['动作 · Action','表单 · Form','颜色 · Color','日期 · Dates','通用 · General'])
+    if(mobile)await q('#sidewrap > summary').click()
+    assert.deepEqual(await sidebar('#plantSide'),smoke)
+    if(mobile)await q('#sidewrap > summary').click()
+    assert.deepEqual(links.slice(0,4),['01','02','15','76'])
     await wait(900);await shot('first')
     await q('#cover button').click()
     assert.equal(await q('#cover button').getAttribute('aria-pressed'),'false')
@@ -40,7 +65,6 @@ async function check(){
     await wait(760);await shot('ink')
     if(mobile){
       await q('#sidewrap > summary').click()
-      await q('.plant-index > summary').last().click()
       await q('#plantSide a[data-n="107"]').click()
       await q('[data-plant="107"] .i-command').waitFor()
       await q('.i-list').click()
@@ -137,6 +161,10 @@ async function check(){
     assert.equal(await q(movies).count(),2)
     assert.deepEqual(await q('.plant-preview figcaption').allTextContents(),['白天','黑夜'])
     assert.equal(await q('.plant-movie .night').count(),1)
+    // Playback mounts immediately. The real samples mount on the next
+    // IntersectionObserver notification, which may arrive after the tap.
+    await q('.plant-preview[data-night=true] .plant-slot.is-ready').waitFor({state:'attached'})
+    await q('.plant-preview[data-night=false] .plant-slot.is-ready').waitFor({state:'attached'})
     assert.equal(await q('.plant-slot .night').count(),1)
     await wait(1050);await shot('day-night')
     assert.equal(await q('html').getAttribute('data-theme'),pageTheme)
@@ -239,7 +267,19 @@ async function check(){
       await q(group+' .plant-movie').first().waitFor()
       await wait(510)
       assert.equal(await q(group+' h2 .play').getAttribute('aria-pressed'),'true')
-      await p.keyboard.press('Escape')
+      if(i===0){
+        await q(group).evaluate(el=>window.scrollBy(0,el.getBoundingClientRect().top+240))
+        await wait(240)
+        const hit=await q(group+' > h2').evaluate(heading=>{
+          const options=document.querySelector('#herbs > .plant-options')
+          const above=getComputedStyle(options).position==='sticky'?options:document.querySelector('.top')
+          const play=heading.querySelector('.play'),box=play.getBoundingClientRect()
+          return Math.abs(heading.getBoundingClientRect().top-above.getBoundingClientRect().bottom)<1.1 &&
+            play.contains(document.elementFromPoint(box.left+box.width/2,box.top+box.height/2))
+        })
+        assert(hit,'play control stays clickable below the navigation')
+        await press(group+' > h2 .play')
+      }else await p.keyboard.press('Escape')
       assert.equal(await q(movies).count(),0)
     }
     assert.equal(await p.evaluate(()=>window.copies),0)

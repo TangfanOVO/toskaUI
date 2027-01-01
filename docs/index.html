@@ -39,8 +39,7 @@ a{color:inherit}
 
 /* ---------- 顶栏 ---------- */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bg)}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;height:var(--top);display:flex;align-items:center;gap:14px;background:var(--bg);background:color-mix(in srgb,var(--bg) 86%,transparent);
-  -webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;height:var(--top);display:flex;align-items:center;gap:14px;background:var(--bg);border-bottom:1px solid var(--line);
   padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
 .brand svg{flex:none;color:var(--body)}
@@ -98,7 +97,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sec>p{margin:0 0 12px;max-width:42em;color:var(--muted);font-size:15.5px;line-height:1.75}
 
 /* 概览 */
-.ovgrp{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:52px 0 16px;font:700 22px/1.3 var(--display)}
+.ovgrp{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0;font:700 22px/1.3 var(--display)}
 .ovgrp .play{margin-left:auto}
 .ovgrp>span{font:500 13px var(--sans);color:var(--faint);letter-spacing:.04em}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:16px}
@@ -193,7 +192,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:600px){ .knobs{grid-template-columns:minmax(0,1fr)} .brand .pill{display:none} .card a em{display:none} }
 @media (prefers-reduced-motion: reduce){ .knob-ic svg,.cseg button{transition:none} }
 </style>
-<link rel="stylesheet" href="collections.css">
+<link rel="stylesheet" href="collections.css?v=3583eb8ac0e9">
 <script>
 // 先把配色放好，免得先白一下再变黑
 try { var n = localStorage.getItem('cloudui.night'), d = localStorage.getItem('cloudui.day'), h = document.documentElement.getAttribute('data-theme');
@@ -1950,7 +1949,7 @@ window.addEventListener('message', e => {
   if (d.type === 'cloud-feel' && d.feel) { for (const k of ['speed', 'bounce', 'deform', 'smoke']) if (typeof d.feel[k] === 'number') F[k] = clamp(d.feel[k], 0, 1); }
 });
 })();</script>
-<script src="collections.js"></script>
+<script src="collections.js?v=3620b6a08385"></script>
 
 <script>
 (() => {
@@ -2006,8 +2005,9 @@ window.addEventListener('message', e => {
   $('#ovLede').textContent = `点一点，拖一拖，看看云怎么散开又聚拢。点组件名可以调手感、复制代码和 Prompt。`;
   CAT.groups.forEach((g, gi) => {
     const items = g.items.filter(e => e.variants.length); if (!items.length) return;
-    const h = document.createElement('div'); h.className = 'ovgrp'; h.id = 'g-' + gi; h.innerHTML = `<h2 style="font:inherit;margin:0">${g.zh}</h2><span>${g.en} · ${items.length}</span>`; ovBody.appendChild(h); ovSecs.push({ id: h.id, label: g.zh });
-    const grid = document.createElement('div'); grid.className = 'cards'; ovBody.appendChild(grid);
+    const section = document.createElement('section'); section.className = 'cloud-group'; section.id = 'g-' + gi; ovBody.appendChild(section);
+    const h = document.createElement('div'); h.className = 'ovgrp'; h.innerHTML = `<h2 style="font:inherit;margin:0">${g.zh}</h2><span>${g.en} · ${items.length}</span>`; section.appendChild(h); ovSecs.push({ id: section.id, label: g.zh });
+    const grid = document.createElement('div'); grid.className = 'cards'; section.appendChild(grid);
     const pb = playBtn(`播放这一组`), G = { btn: pb, frames: [] }; h.appendChild(pb); groups.push(G); pb.addEventListener('click', () => runGroup(G));
     for (const e of items) {
       const v = e.variants[0], c = document.createElement('div'); c.className = 'card';
@@ -2112,17 +2112,35 @@ window.addEventListener('message', e => {
   }
 
   // ---------- 在本页：滚到哪亮哪 ----------
-  const toc = $('#toc'); let spy = null;
+  const toc = $('#toc'), navBar = $('.top');
+  let spy, bars;
   function buildToc(items) {
-    toc.textContent = ''; if (spy) spy.disconnect();
+    toc.textContent = '';
+    spy?.disconnect();
+    bars?.disconnect();
     const links = items.map(it => { const a = document.createElement('a'); a.href = '#'; a.textContent = it.label; a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById(it.id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }); toc.appendChild(a); return a; });
-    const seen = new Map();
-    spy = new IntersectionObserver(es => {
-      for (const x of es) seen.set(x.target.id, x.isIntersecting);
-      const i = Math.max(0, items.findIndex(it => seen.get(it.id)));
-      links.forEach((a, j) => a.setAttribute('aria-current', String(j === i)));
-    }, { rootMargin: '-70px 0px -55% 0px' });
-    items.forEach(it => spy.observe(document.getElementById(it.id)));
+    // The same measured edges pin the section heading and mark the active
+    // section. Both bars can wrap at narrow widths or larger text sizes.
+    const options = $('#herbs > .plant-options');
+    const targets = items.map(it => document.getElementById(it.id));
+    bars = new ResizeObserver(() => {
+      const nav = navBar.getBoundingClientRect();
+      const strip = options && getComputedStyle(options).position === 'sticky' ? options.getBoundingClientRect().height : 0;
+      root.style.setProperty('--nav-height', nav.height + 'px');
+      if (options) $('#herbs').style.setProperty('--options-height', strip + 'px');
+      const line = Math.round(nav.bottom + strip + 32);
+      spy?.disconnect();
+      const seen = new Map();
+      spy = new IntersectionObserver((changes, observer) => {
+        if (observer !== spy) return;
+        for (const row of changes) seen.set(row.target, row.isIntersecting);
+        const i = targets.findIndex(el => seen.get(el));
+        if (i >= 0) links.forEach((a, j) => a.setAttribute('aria-current', String(j === i)));
+      }, {rootMargin: `-${line}px 0px 0px`});
+      targets.forEach(el => spy.observe(el));
+    });
+    bars.observe(navBar, {box:'border-box'});
+    if (options) bars.observe(options, {box:'border-box'});
     if (links[0]) links[0].setAttribute('aria-current', 'true');
   }
   const DETAIL_TOC = [{ id: 'sec-preview', label: '预览' }, { id: 'sec-custom', label: '自定义' }, { id: 'sec-use', label: '怎么用' }];

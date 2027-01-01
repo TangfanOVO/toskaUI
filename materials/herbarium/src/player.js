@@ -29,7 +29,7 @@ function step(scene) {
 // numbers share one controller. Reuse the WebGL contexts across replays.
 export function createPlayer(host,options,byNumber,paintTheme){
   const pool=[],scenes=new Map(),controllers=new Map()
-  let scope,button,clock,visible,stopButton,round,inView
+  let scope,button,clock,visible,round,inView
   const playing=()=>!!scope
   const hide=slot=>{
     const scene=scenes.get(slot)
@@ -87,8 +87,7 @@ export function createPlayer(host,options,byNumber,paintTheme){
     for(const slot of scenes.keys())hide(slot)
     controllers.clear()
     button?.setAttribute('aria-pressed','false')
-    stopButton?.remove()
-    scope=button=stopButton=visible=null
+    scope=button=visible=null
   }
   function start(container,trigger){
     stop()
@@ -98,17 +97,12 @@ export function createPlayer(host,options,byNumber,paintTheme){
     button=trigger
     button.setAttribute('aria-pressed','true')
     const slots=scope.querySelectorAll('.plant-slot')
-    if(scope.classList.contains('plant-group')){
+    const group=scope.classList.contains('plant-group')
+    if(group){
       // A section heading can be the very last thing visible at the fold.
       if(trigger.getBoundingClientRect().bottom>innerHeight-175){
         scope.scrollIntoView({block:'start',behavior:'instant'})
       }
-      stopButton=button.cloneNode(true)
-      stopButton.classList.add('floating-stop')
-      stopButton.setAttribute('aria-label','停止播放这一组')
-      stopButton.hidden=true
-      stopButton.onclick=stop
-      scope.append(stopButton)
     }
     // Compare all versions on the same beat. In the long directory, only
     // animate the cards visible on screen, including new rows as we scroll.
@@ -116,7 +110,6 @@ export function createPlayer(host,options,byNumber,paintTheme){
       if(scope!==container||visible!==observer)return
       const wasEmpty=!scenes.size
       for(const row of entries){
-        if(row.target===trigger){stopButton.hidden=row.isIntersecting;continue}
         if(row.target===container){
           clearTimeout(clock)
           inView=row.isIntersecting
@@ -127,10 +120,9 @@ export function createPlayer(host,options,byNumber,paintTheme){
         else hide(row.target)
       }
       if(!scenes.size)clearTimeout(clock)
-      else if(wasEmpty&&stopButton)clock=setTimeout(tick,320)
+      else if(wasEmpty&&group)clock=setTimeout(tick,320)
     })
-    if(stopButton){
-      visible.observe(button)
+    if(group){
       for(const slot of slots)visible.observe(slot)
     }else{
       for(const slot of slots)reveal(slot)

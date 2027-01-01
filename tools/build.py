@@ -4,7 +4,7 @@
 #   docs/c/<id>.html         —— 单个组件的独立页：一个文件就能跑，也就是“复制代码”复制出去的东西
 #   docs/catalog.json        —— 目录（照 Reka 的分组）＋每个组件的 prompt
 # 用法：python3 tools/build.py
-import json, os, re, sys, html, subprocess, shutil
+import hashlib, json, os, re, sys, html, subprocess, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # 仓库根目录
 SRC = os.path.join(ROOT, 'materials', 'cloud', 'src')                   # 烟云材质的源码
 SITE = os.path.join(ROOT, 'docs')                                       # 生成的网站（GitHub Pages 从这里发布）
@@ -135,6 +135,11 @@ docs = R('docs.html').replace('/*CATALOG*/null', json.dumps(cat, ensure_ascii=Fa
 with open(f'{SITE}/herbarium/catalog.json',encoding='utf-8') as data:
     docs=docs.replace('/*HERBS*/null', data.read().replace('</','<\\/'))
 shutil.copyfile(os.path.join(ROOT,'materials','collections.css'),os.path.join(SITE,'collections.css'))
+# Keep the shell and its sidebar / sticky controls in sync across Pages releases.
+for asset in ('collections.css', 'collections.js'):
+    with open(os.path.join(SITE, asset), 'rb') as bundle:
+        version = hashlib.sha256(bundle.read()).hexdigest()[:12]
+    docs = docs.replace(f'"{asset}"', f'"{asset}?v={version}"', 1)
 # 文档站自己的控件（分段选择、日夜开关、换日夜的水流）跟组件用同一套引擎
 docs = docs.replace('<!--ENGINE-->', '<script>\n' + pre + R('docs.kit.js') + '\n' + post + '</script>')
 # 网站首页：docs.html 本身不带 <!doctype> 和 <head>（在 claude.ai 上发布时会自动包一层），放到 GitHub Pages 要自己包上

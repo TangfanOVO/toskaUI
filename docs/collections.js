@@ -354,7 +354,7 @@
   }
   function createPlayer(host, options, byNumber, paintTheme) {
     const pool = [], scenes = /* @__PURE__ */ new Map(), controllers = /* @__PURE__ */ new Map();
-    let scope, button, clock, visible, stopButton, round, inView;
+    let scope, button, clock, visible, round, inView;
     const playing = () => !!scope;
     const hide = (slot) => {
       const scene = scenes.get(slot);
@@ -412,8 +412,7 @@
       for (const slot of scenes.keys()) hide(slot);
       controllers.clear();
       button?.setAttribute("aria-pressed", "false");
-      stopButton?.remove();
-      scope = button = stopButton = visible = null;
+      scope = button = visible = null;
     }
     function start(container, trigger) {
       stop();
@@ -423,25 +422,16 @@
       button = trigger;
       button.setAttribute("aria-pressed", "true");
       const slots = scope.querySelectorAll(".plant-slot");
-      if (scope.classList.contains("plant-group")) {
+      const group = scope.classList.contains("plant-group");
+      if (group) {
         if (trigger.getBoundingClientRect().bottom > innerHeight - 175) {
           scope.scrollIntoView({ block: "start", behavior: "instant" });
         }
-        stopButton = button.cloneNode(true);
-        stopButton.classList.add("floating-stop");
-        stopButton.setAttribute("aria-label", "\u505C\u6B62\u64AD\u653E\u8FD9\u4E00\u7EC4");
-        stopButton.hidden = true;
-        stopButton.onclick = stop;
-        scope.append(stopButton);
       }
       const observer = visible = new IntersectionObserver((entries) => {
         if (scope !== container || visible !== observer) return;
         const wasEmpty = !scenes.size;
         for (const row of entries) {
-          if (row.target === trigger) {
-            stopButton.hidden = row.isIntersecting;
-            continue;
-          }
           if (row.target === container) {
             clearTimeout(clock);
             inView = row.isIntersecting;
@@ -452,10 +442,9 @@
           else hide(row.target);
         }
         if (!scenes.size) clearTimeout(clock);
-        else if (wasEmpty && stopButton) clock = setTimeout(tick, 320);
+        else if (wasEmpty && group) clock = setTimeout(tick, 320);
       });
-      if (stopButton) {
-        visible.observe(button);
+      if (group) {
         for (const slot of slots) visible.observe(slot);
       } else {
         for (const slot of slots) reveal(slot);
@@ -505,18 +494,41 @@
     let current, engine, loaded, cleanupCover, observer, renderId = 0;
     let lastCard;
     const mounted = /* @__PURE__ */ new Map();
-    const link = (x) => `<a href="${path(x.n)}" data-n="${x.n}"><span>${x.title}</span><small>${x.n}</small></a>`;
-    side.innerHTML = `<a class="ov" href="#herbarium">\u5168\u90E8\u7EC4\u4EF6</a>` + sections.map((g) => `<details class="plant-index"><summary>${g.label}</summary>${g.rows.filter((x) => x.n === x.root).map(link).join("")}</details>`).join("");
+    const index = [
+      ["\u52A8\u4F5C \xB7 Action", [1, 2, 15, 76]],
+      ["\u8868\u5355 \xB7 Form", [70, 59, 43, 72, 99, 100, 84, 64, 101, 66, 58, 21, 35, 6, 5, 85, 65]],
+      ["\u989C\u8272 \xB7 Color", [22, 87, 88, 89, 104, 105]],
+      ["\u65E5\u671F \xB7 Dates", [32, 90, 91, 93, 94, 92, 74, 86, 95, 96, 97, 98]],
+      ["\u901A\u7528 \xB7 General", [3, 50, 60, 9, 69, 81, 77, 25, 78, 75, 26, 68, 83, 102, 109]],
+      ["\u7F16\u8F91 \xB7 Editing", [53, 10, 11, 12, 13, 14, 16, 36, 44, 73, 108]],
+      ["\u9009\u62E9\u4E0E\u8C03\u8282 \xB7 Controls", [4, 18, 7, 62, 17, 24, 19, 20, 23]],
+      ["\u5361\u7247 \xB7 Cards", [27, 28, 29, 30, 31, 33, 34, 42, 56, 61, 63]],
+      ["\u53CD\u9988 \xB7 Feedback", [37, 38, 39, 40, 41, 45, 46, 52, 55, 82]],
+      ["\u5BFC\u822A \xB7 Navigation", [8, 47, 48, 49, 51, 54, 57, 67, 71, 79, 80, 103, 106, 107]]
+    ];
+    const titles = new Set(names.map((x) => x.title).filter((t, i, all2) => all2.indexOf(t) !== i));
+    const link = (n) => {
+      const x = byNumber.get(numbered(String(n)));
+      const plant = titles.has(x.title) ? `<small>${x.plant}</small>` : "";
+      return `<a href="${path(x.n)}" data-n="${x.n}">${x.title}${plant}</a>`;
+    };
     const small = matchMedia("(max-width: 860px)");
-    function foldIndex() {
-      for (const group of side.querySelectorAll("details")) group.open = !small.matches || !!group.querySelector("[aria-current]");
+    side.innerHTML = '<a class="ov" href="#herbarium">\u5168\u90E8\u7EC4\u4EF6</a>' + index.map(
+      ([title, ids]) => `<h2>${title}</h2>${ids.map(link).join("")}`
+    ).join("");
+    function revealCurrent() {
+      const active = side.querySelector("[aria-current]");
+      const rail = small.matches ? side : $("#sidewrap");
+      if (!active || side.hidden || !$("#sidewrap").open) return;
+      const y = active.getBoundingClientRect().top - rail.getBoundingClientRect().top;
+      if (y < 0 || y + active.offsetHeight > rail.clientHeight) rail.scrollTop += y - rail.clientHeight * 0.36;
     }
-    small.addEventListener("change", foldIndex);
-    side.addEventListener("toggle", (event) => {
-      const group = event.target;
-      if (!small.matches || !group.open) return;
-      for (const other of side.querySelectorAll("details[open]")) if (other !== group) other.open = false;
-    }, true);
+    function selectIndex(active) {
+      side.querySelector("[aria-current]")?.removeAttribute("aria-current");
+      active.setAttribute("aria-current", "page");
+      if (!small.matches) requestAnimationFrame(revealCurrent);
+    }
+    $("#sidewrap").addEventListener("toggle", revealCurrent);
     const controls = (single = false) => `<div class="plant-options">${single ? '<div class="plant-knobs">' : ""}${modes.map(([key, title, ...labels]) => `<div role="group" aria-label="${title}" data-choices="${key}">${labels.map((label, value) => {
       const active = (key === "night" ? getNight() : flags[key]) === !!value;
       return `<button type="button" data-mode="${key}" aria-pressed="${active}" data-val="${value}">${label}</button>`;
@@ -577,11 +589,12 @@
         <div class="plant-cards">${g.rows.map(card).join("")}</div></section>`).join("")}`;
     }
     function detail(x) {
+      const [category] = index.find(([, ids]) => ids.includes(Number(x.root)));
       const family = items.filter((y) => y.root === x.root);
       const alternatives = family.map((y) => `<a href="${path(y.n)}" ${x === y ? 'aria-current="page"' : ""}>${y.n}\u3000${y.plant}</a>`).join("");
       const i = items.indexOf(x);
       return `<div class="plant-detail">
-      <a class="eyebrow" href="#herbarium">\u5168\u90E8\u7EC4\u4EF6</a>\u3000/\u3000${groups[x.group]}
+      <a class="eyebrow" href="#herbarium">\u5168\u90E8\u7EC4\u4EF6</a>\u3000/\u3000${category}
       <div class="head"><h1>${x.title}</h1><span>${x.n}\u3000${x.plant}</span></div>
       <p class="lede">${x.note}</p>
       <section id="plant-demo">
@@ -693,15 +706,8 @@
       const title = x ? x.title + " \xB7 " + x.plant : "\u767E\u8349\u96C6";
       document.title = title + " \xB7 toskaUI";
       $("#sumCur").textContent = x ? x.title : "\u5168\u90E8\u7EC4\u4EF6";
-      side.querySelector("[aria-current]")?.removeAttribute("aria-current");
       const active = side.querySelector(x ? '[data-n="' + x.root + '"]' : ".ov");
-      active.setAttribute("aria-current", "page");
-      foldIndex();
-      if (x) active.closest("details").open = true;
-      const rail = $("#sidewrap");
-      if (rail.open && (active.offsetTop < rail.scrollTop || active.offsetTop > rail.scrollTop + rail.clientHeight - 48)) {
-        rail.scrollTop = Math.max(0, active.offsetTop - rail.clientHeight * 0.36);
-      }
+      selectIndex(active);
       host.innerHTML = x ? detail(x) : overview();
       refreshCode();
       buildToc(x ? [{ id: "plant-demo", label: "\u9884\u89C8" }, { id: "plant-install", label: "\u600E\u4E48\u7528" }] : sections);
